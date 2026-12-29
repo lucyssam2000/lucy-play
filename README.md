@@ -1,7 +1,7 @@
 # 🎡 루시 플레이 (LUCY PLAY)
 
 루시 쌤의 교실 웹앱과 게임 13종을 한눈에 모아 놓은 **이상한 나라의 앨리스** 콘셉트의 교실 놀이방 포털입니다.
-토끼굴을 따라 들어간 여왕님의 궁전 정원처럼, 초록빛 정원 문·카드 병정·하트 여왕님 왕관·회중시계와 함께 앨리스 복장(하늘색 퍼프 소매 원피스·하양 앞치마·분홍 리본 머리띠·하늘색 구두)의 루시가 반겨 줍니다.
+별빛 가득한 장미 정원에서 앨리스 복장(하늘색 퍼프 소매 원피스·하얀 둥근 카라·하양 앞치마·분홍 리본 머리띠·하늘색 구두)의 루시가 시계 든 흰 토끼·카드 병정들과 함께 3단 케이크와 꽃무늬 찻잔으로 **티파티(다과회)**를 즐기고, 오른쪽 금 프레임에는 하트 여왕님 왕관이 빛납니다.
 
 - 주소: https://lucyssam2000.github.io/lucy-play/
 - 전자칠판(1920×1080)과 스마트폰(390×844)에 모두 맞춘 반응형 단일 `index.html`
@@ -32,7 +32,7 @@
 | 🍠 겨울밤 군고구마 트럭 | https://lucyssam2000.github.io/lucy-goguma/ |
 | 🐟 붕어빵 장사 | https://muse.ai/s/bungeobbang-jangsa-lxb6xcxcbw3mtxb/X2ymoFp1pJIWDB99gOPEsGdiR_-ULEKw4GzhZBb_MpI |
 | 🎨 피카소 vs 샤갈 미술학원 | https://muse.ai/s/pikaso-vs-syagal-geurim-daegyeol-mxk6xcxmgxnxfmxxxo/TNrK3cUoSCwT3qBIvG8SQHvXyKlwBygm4io-Su1iMvU |
-| 🪜 무한의 스탭 | https://muse.ai/s/muhanyi-gyedan-daegyeol-lr6xasxoxhxzxskxx/Or1LaBwW-y1sF1eJOe6irbBcXwrXDPHJi_rzHnA5bS0 |
+| 🪜 무한의 스텝 | https://muse.ai/s/muhanyi-gyedan-daegyeol-lr6xasxoxhxzxskxx/Or1LaBwW-y1sF1eJOe6irbBcXwrXDPHJi_rzHnA5bS0 |
 
 ## 기능
 
@@ -47,9 +47,9 @@
 ```
 index.html                  포털 본체 (HTML + CSS + JS 한 파일)
 assets/
-  alice-banner.webp         상단 배너 일러스트 (1728×576)
+  alice-banner.webp         상단 티파티 배너 일러스트 (1728×576)
   alice-banner-s.webp       모바일용 배너 (864×288)
-  lucy-head.webp            앨리스 루시 얼굴 배지
+  lucy-head.webp            앨리스 루시 얼굴 배지 (510×510)
   fonts/                    Jua-Regular.ttf · PretendardVariable.woff2
   thumbs/*.webp             카드 미리보기 13종 (640×400)
 README.md
