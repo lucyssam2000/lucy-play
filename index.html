@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#131b49">
+<title>🎡 루시 플레이 (LUCY PLAY) — 이상한 나라의 교실 놀이방</title>
+<meta name="description" content="루시 쌤의 교실 웹앱과 게임 13종을 한눈에! 토끼굴을 따라 들어간 여왕님의 궁전 놀이방 — 포토존 · 꼬마 요리사 전루시 시리즈 · 교실 대결 게임존.">
+<meta property="og:title" content="🎡 루시 플레이 (LUCY PLAY)">
+<meta property="og:description" content="토끼굴을 따라 들어간 이상한 나라의 교실 놀이방 — 카드를 누르면 바로 열려요!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucyssam2000.github.io/lucy-play/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A1%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Jua';src:url('assets/fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+:root{
+  --jua:'Jua','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --pre:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --gold:#e9b949; --gold-l:#ffe39a; --gold-xl:#fff3c9; --gold-d:#8a5a14;
+  --cream:#fff4d8; --parch:#fffaf0;
+  --rose:#ff9ccb; --peach:#ffc27a; --sky:#9fd8ff; --lav:#c7b3ff; --mint:#8fe6c4;
+  --ink:#33204a; --ink2:#6b5680;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  position:relative;min-height:100vh;font-family:var(--pre);color:var(--ink);
+  overflow-x:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  padding:clamp(8px,1vh,14px) clamp(10px,1.7vw,30px) 10px;
+  background:
+    radial-gradient(72% 46% at 50% 114%, rgba(30,152,118,.60) 0%, rgba(30,152,118,0) 70%),
+    radial-gradient(42% 36% at 5% -4%, rgba(84,100,210,.55) 0%, rgba(84,100,210,0) 70%),
+    radial-gradient(44% 38% at 97% 0%, rgba(140,84,186,.46) 0%, rgba(140,84,186,0) 70%),
+    linear-gradient(168deg,#1c2762 0%, #141c4c 40%, #0c1234 74%, #0d3638 100%);
+  background-attachment:fixed;
+}
+[hidden]{display:none!important;}
+img{-webkit-user-drag:none;user-drag:none;}
+
+/* ---------- wonderland backdrop ---------- */
+.bg-deco{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+.bg-deco .stars{position:absolute;inset:-8%;background-image:
+  radial-gradient(1.7px 1.7px at 22px 34px, rgba(255,255,255,.85) 50%, transparent 52%),
+  radial-gradient(1.3px 1.3px at 88px 120px, rgba(255,232,168,.85) 50%, transparent 52%),
+  radial-gradient(2px 2px at 156px 64px, rgba(182,222,255,.75) 50%, transparent 52%),
+  radial-gradient(1.2px 1.2px at 210px 200px, rgba(255,255,255,.6) 50%, transparent 52%);
+  background-size:240px 210px, 320px 280px, 430px 360px, 520px 440px;}
+.bg-deco .s1{opacity:.9;animation:twinkle 5.5s ease-in-out infinite;}
+.bg-deco .s2{opacity:.45;animation:twinkle 8s ease-in-out infinite reverse;background-size:310px 270px, 420px 360px, 560px 470px, 660px 560px;}
+@keyframes twinkle{0%,100%{opacity:.5;}50%{opacity:1;}}
+.bg-deco .sym{position:absolute;line-height:1;animation:float 10s ease-in-out infinite;}
+.bg-deco .sp{font-size:clamp(34px,4vw,74px);color:rgba(255,222,146,.15);text-shadow:0 0 22px rgba(255,210,120,.22);}
+.bg-deco .em{font-size:clamp(28px,3.1vw,58px);opacity:.2;filter:drop-shadow(0 0 12px rgba(255,210,120,.35));}
+.bg-deco .p1{left:1.2%;top:20%;transform:rotate(-14deg);animation-delay:-1s;}
+.bg-deco .p2{right:1%;top:24%;transform:rotate(12deg);animation-delay:-4s;}
+.bg-deco .p3{left:2.4%;bottom:5%;transform:rotate(9deg);animation-delay:-6s;}
+.bg-deco .p4{right:2%;bottom:3%;transform:rotate(-10deg);animation-delay:-2.5s;}
+.bg-deco .p5{left:22%;top:4%;animation-delay:-5s;}
+.bg-deco .p6{right:19%;top:5%;animation-delay:-3s;}
+.bg-deco .p7{left:4%;top:56%;animation-delay:-7s;}
+.bg-deco .p8{right:3.4%;top:58%;animation-delay:-8s;}
+@keyframes float{0%,100%{translate:0 0;}50%{translate:0 -13px;}}
+
+/* ---------- hero: rabbit-hole garden gate ---------- */
+.hero{
+  position:relative;z-index:1;max-width:1880px;margin:0 auto;
+  height:clamp(278px,29.5vh,400px);
+  border-radius:30px;overflow:hidden;
+  border:4px solid var(--gold);
+  background:#141c4a;
+  box-shadow:0 0 0 2px #5d3d10, 0 0 0 7px rgba(255,220,130,.14), 0 0 0 9px rgba(20,28,74,.9), 0 22px 50px rgba(0,0,0,.6), inset 0 0 60px rgba(6,10,32,.35);
+}
+.hero-art{position:absolute;inset:0;}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(44% 66% at 50% 14%, rgba(8,12,38,.84) 0%, rgba(8,12,38,.44) 52%, rgba(8,12,38,0) 78%),
+    linear-gradient(180deg, rgba(8,12,38,.36) 0%, rgba(8,12,38,0) 30%, rgba(8,12,38,0) 78%, rgba(8,12,38,.46) 100%);
+}
+.hero-titles{
+  position:absolute;z-index:2;left:50%;top:clamp(8px,1.4vh,18px);transform:translateX(-50%);
+  width:min(94%,840px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font:400 clamp(11px,.88vw,16px)/1 var(--jua);color:#ffeec2;letter-spacing:.03em;
+  padding:6px 14px 5px;border-radius:999px;
+  background:linear-gradient(180deg, rgba(18,84,70,.92), rgba(10,44,48,.92));
+  border:1.5px solid rgba(255,220,130,.85);
+  box-shadow:0 0 18px rgba(255,205,100,.28), inset 0 1px 0 rgba(255,240,190,.35);
+}
+.logo{
+  margin:0;display:flex;align-items:center;justify-content:center;gap:.06em;
+  font:400 clamp(36px,3.6vw,68px)/1.02 var(--jua);letter-spacing:.02em;white-space:nowrap;
+  background:linear-gradient(180deg,#fffbe6 0%, #ffeaa8 32%, #f5c453 56%, #d59a2e 76%, #ffe6a0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #4a2908) drop-shadow(0 4px 0 rgba(42,22,6,.7)) drop-shadow(0 0 20px rgba(255,214,120,.55));
+}
+.logo .glyph{
+  font-size:.56em;-webkit-text-fill-color:#ffd97a;color:#ffd97a;
+  transform:translateY(-.08em);filter:drop-shadow(0 2px 0 #4a2908) drop-shadow(0 0 12px rgba(255,210,120,.6));
+}
+.logo .glyph:first-child{margin-right:.14em;}
+.logo .glyph:last-child{margin-left:.14em;}
+.tagline{
+  margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4em;
+  font:400 clamp(11.5px,.95vw,18px)/1.25 var(--jua);color:#fff4d8;
+  text-shadow:0 2px 6px rgba(4,7,26,.95), 0 0 14px rgba(4,7,26,.85);
+}
+.tagline .kr{color:#ffd97a;}
+.tagline .sep{color:#ff9ccb;opacity:.9;}
+.tagline b{font-weight:400;color:#ffc7e0;}
+.hero-corner{
+  position:absolute;z-index:3;width:clamp(22px,1.9vw,34px);height:clamp(22px,1.9vw,34px);border-radius:50%;
+  display:grid;place-items:center;line-height:1;
+  font-size:clamp(11px,.98vw,17px);
+  background:radial-gradient(circle at 35% 30%, #fff6d4, #f0c65c 58%, #a9741f);
+  border:1.5px solid #5d3d10;color:#24143a;
+  box-shadow:0 2px 0 rgba(0,0,0,.4), 0 0 12px rgba(255,210,120,.35);
+}
+.hero-corner.red{color:#c62828;}
+.hero-corner.tl{left:10px;top:10px;} .hero-corner.tr{right:10px;top:10px;}
+.hero-corner.bl{left:10px;bottom:10px;} .hero-corner.br{right:10px;bottom:10px;}
+
+/* ---------- filter chips: glowing golden key tags ---------- */
+.chips{
+  position:relative;z-index:1;max-width:1880px;
+  margin:clamp(6px,.6vw,8px) auto clamp(6px,.6vw,8px);
+  display:flex;align-items:center;justify-content:center;gap:clamp(6px,.7vw,12px);
+}
+.chip{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font:400 clamp(14px,1.02vw,20px)/1 var(--jua);color:#ffe9b8;
+  padding:clamp(7px,.62vw,11px) clamp(12px,1.1vw,20px) clamp(6px,.56vw,10px);
+  border-radius:999px;border:2px solid rgba(233,185,73,.8);
+  background:rgba(16,24,64,.8);
+  box-shadow:0 3px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,235,170,.22);
+  transition:transform .16s, box-shadow .18s, background .2s, color .2s, border-color .2s;
+  touch-action:manipulation;
+}
+.chip .n{font:800 .68em var(--pre);background:rgba(255,220,130,.16);color:#ffe09a;border-radius:999px;padding:3px 7px 2px;}
+.chip:hover{transform:translateY(-2px);border-color:#ffe39a;color:#fff6dc;}
+.chip:active{transform:translateY(1px) scale(.97);}
+.chip:focus-visible{outline:3px solid #ffe39a;outline-offset:3px;}
+.chip[aria-selected="true"]{
+  color:#3a1d0a;border-color:#fff6dc;
+  background:linear-gradient(135deg,#fff0b8 0%, #f6c655 46%, #ff9ccb 100%);
+  box-shadow:0 3px 0 rgba(0,0,0,.35), 0 0 0 2.5px rgba(255,246,220,.9), 0 0 30px rgba(255,205,100,.62);
+}
+.chip[aria-selected="true"] .n{background:rgba(58,29,10,.16);color:#3a1d0a;}
+
+/* ---------- zones: velvet palace rooms with gold frames ---------- */
+.zones{
+  position:relative;z-index:1;max-width:1880px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(10px,1.05vw,20px);align-items:stretch;
+}
+.zone{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  border-radius:28px;border:2.5px solid rgba(233,185,73,.9);
+  padding:clamp(9px,.85vw,14px) clamp(9px,.85vw,14px) clamp(11px,.95vw,16px);
+  box-shadow:0 0 0 1px #5d3d10, 0 8px 0 rgba(0,0,0,.30), 0 22px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,235,170,.3), inset 0 0 50px rgba(4,8,30,.5);
+  animation:zoneIn .28s ease-out;
+}
+@keyframes zoneIn{from{opacity:.35;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.zone[data-zone="photo"]{--zc:#ff9ccb; --zink:#ffd0e6; background:linear-gradient(180deg, rgba(122,44,102,.62) 0%, rgba(40,28,84,.94) 46%, rgba(16,22,60,.96) 100%);}
+.zone[data-zone="cook"]{--zc:#ffc27a; --zink:#ffe3bd; background:linear-gradient(180deg, rgba(14,104,82,.66) 0%, rgba(14,54,66,.95) 46%, rgba(13,26,56,.96) 100%);}
+.zone[data-zone="game"]{--zc:#9fd8ff; --zink:#d6ecff; background:linear-gradient(180deg, rgba(64,54,150,.68) 0%, rgba(28,32,96,.95) 46%, rgba(14,22,60,.96) 100%);}
+.zone::after{ /* inner gold hairline */
+  content:'';position:absolute;inset:5px;border-radius:22px;border:1px solid rgba(255,225,150,.22);pointer-events:none;
+}
+.zone-head{display:flex;align-items:center;gap:8px;padding:1px 4px clamp(5px,.42vw,8px);min-width:0;}
+.zone-head .ico{
+  flex:0 0 auto;width:1.72em;height:1.86em;display:grid;place-items:center;line-height:1;
+  border-radius:50% 50% 20% 20% / 58% 58% 20% 20%;
+  background:radial-gradient(circle at 36% 28%, #fff6d4, #f0c65c 56%, #a9741f);
+  border:1.5px solid #5d3d10;
+  box-shadow:0 2px 0 rgba(0,0,0,.38), 0 0 14px rgba(255,210,120,.32);
+  font-size:clamp(14px,1.02vw,19.5px);
+}
+.zone-head h2{
+  margin:0;font:400 clamp(17px,1.34vw,25px)/1.1 var(--jua);color:var(--zink);letter-spacing:.01em;white-space:nowrap;
+  text-shadow:0 2px 0 rgba(20,10,40,.75), 0 0 16px rgba(255,210,120,.25);
+}
+.zone-head .count{
+  flex:0 0 auto;font:400 .72em var(--jua);color:#2a1206;background:var(--zc);
+  padding:4px 8px 3px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.35);
+  font-size:clamp(12px,.9vw,16px);
+}
+.zone-head .suitrow{display:inline-flex;gap:2px;margin-left:2px;font-size:clamp(10px,.82vw,14px);line-height:1;flex:0 0 auto;}
+.zone-head .suitrow i{font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.5);}
+.zone-head .suitrow i:nth-child(1){color:#ff9ccb;}
+.zone-head .suitrow i:nth-child(2){color:#ffc27a;}
+.zone-head .suitrow i:nth-child(3){color:#8fe6c4;}
+.zone-head .suitrow i:nth-child(4){color:#9fd8ff;}
+.zone-head .sub{
+  margin-left:auto;font:700 clamp(10px,.72vw,13px)/1 var(--pre);color:var(--zink);opacity:.78;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.zone-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(7px,.7vw,12px);
+}
+.zones.single{grid-template-columns:minmax(0,1fr);}
+.zones.single .zone[data-zone="photo"] .zone-grid,
+.zones.single .zone[data-zone="cook"] .zone-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.zones.single .zone[data-zone="game"] .zone-grid{grid-template-columns:repeat(5,minmax(0,1fr));}
+
+/* ---------- cards: little playing-card storybooks ---------- */
+.card{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#fffdf6 0%, #fff5df 100%);
+  border:2px solid #e2b24e;
+  box-shadow:0 0 0 1px #5d3d10, 0 4px 0 rgba(0,0,0,.34), 0 12px 20px rgba(0,0,0,.34);
+  transition:transform .18s cubic-bezier(.2,.9,.3,1.35), box-shadow .18s;
+  touch-action:manipulation;
+}
+.card:hover{
+  transform:translateY(-5px) rotate(-.6deg) scale(1.02);
+  box-shadow:0 0 0 1px #5d3d10, 0 0 0 4px rgba(255,220,130,.32), 0 9px 0 rgba(0,0,0,.3), 0 20px 32px rgba(0,0,0,.45), 0 0 26px rgba(255,205,90,.35);
+  z-index:2;
+}
+.card:active{transform:scale(.96);transition-duration:.07s;}
+.card:focus-visible{outline:3px solid #ffe39a;outline-offset:3px;}
+.thumb{position:relative;overflow:hidden;background:#241f52;flex:0 0 auto;height:clamp(108px,13.2vh,162px);}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;transition:transform .4s ease;}
+.card:hover .thumb img{transform:scale(1.06);}
+.thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(14,10,44,.22) 0%, rgba(14,10,44,0) 30%, rgba(14,10,44,0) 60%, rgba(14,10,44,.40) 100%);pointer-events:none;}
+.thumb .suit{
+  position:absolute;left:6px;top:6px;z-index:1;
+  width:clamp(17px,1.45vw,24px);height:clamp(17px,1.45vw,24px);border-radius:50%;
+  display:grid;place-items:center;line-height:1;
+  font-size:clamp(9px,.78vw,13px);
+  background:radial-gradient(circle at 35% 30%, #fffdf0, #ffe6a8 70%, #e9b949);
+  border:1.5px solid #a9741f;color:#1d1b45;
+  box-shadow:0 2px 0 rgba(40,20,5,.4);
+}
+.thumb .suit.red{color:#d32f4a;}
+.open-pill{
+  position:absolute;right:6px;bottom:6px;z-index:1;
+  display:inline-flex;align-items:center;gap:3px;
+  font:400 clamp(9.5px,.7vw,12.5px)/1 var(--jua);color:#3a1d0a;
+  background:linear-gradient(180deg,#fff0b8,#f2c14e);padding:5px 9px 4px;border-radius:999px;
+  box-shadow:0 2px 0 #8a5a14;
+  transition:transform .18s, background .18s;
+}
+.card:hover .open-pill{transform:translateX(2px) scale(1.05);background:#fff6c9;}
+.card .body{
+  padding:clamp(5px,.42vw,7px) clamp(7px,.6vw,11px) clamp(5px,.45vw,8px);
+  display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;
+}
+.card .name{
+  margin:0;font:400 clamp(13px,1.02vw,18px)/1.16 var(--jua);color:#3a2250;
+  word-break:keep-all;overflow-wrap:anywhere;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card .desc{
+  margin:0;font:600 clamp(10.2px,.73vw,13px)/1.3 var(--pre);color:#6b5680;
+  word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card .tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto;padding-top:2px;}
+.card .tag{
+  font:700 clamp(8.8px,.6vw,10.5px)/1 var(--pre);white-space:nowrap;
+  padding:3.5px 6px 3px;border-radius:999px;background:#ffe9f3;color:#c02d74;
+}
+.zone[data-zone="cook"] .card .tag{background:#fff0dc;color:#b35a0c;}
+.zone[data-zone="game"] .card .tag{background:#ece6ff;color:#5a3df0;}
+.card .tag.t2{background:#e3f6ff;color:#0f7fc0;}
+.zone[data-zone="photo"] .card .tag.t2{background:#e6f8ee;color:#178a5a;}
+.zone[data-zone="cook"] .card .tag.t2{background:#fff6e0;color:#a97300;}
+.zone[data-zone="game"] .card .tag.t2{background:#e3f8f0;color:#128563;}
+
+/* wide "banner" card (last game) in all-view on desktop */
+.card--wide{grid-column:span 2;flex-direction:row;align-items:stretch;}
+.card--wide .thumb{flex:0 0 46%;height:clamp(80px,8.5vh,112px);min-height:0;}
+.card--wide .body{justify-content:center;}
+.card--wide .desc{-webkit-line-clamp:2;}
+.card--wide .open-pill{display:none;}
+.zones.single .card--wide{grid-column:auto;flex-direction:column;}
+.zones.single .card--wide .thumb{flex:0 0 auto;height:clamp(140px,19vh,230px);min-height:0;}
+.zones.single .card--wide .open-pill{display:inline-flex;}
+.zones.single .card--wide .desc{-webkit-line-clamp:1;}
+.zones.single .thumb{height:clamp(140px,19vh,230px);}
+
+/* 기존: 필터 전환 시 카드가 커지므로 높이 조정 */
+.zones.single .card .name{font-size:clamp(14px,1.08vw,19.5px);}
+.zones.single .card .desc{font-size:clamp(10.5px,.78vw,14px);}
+
+/* mascot note strip filling shorter panels */
+.zone-tip{
+  margin-top:auto;display:flex;align-items:center;gap:clamp(8px,.8vw,14px);
+  padding:clamp(8px,.8vw,14px) clamp(10px,.9vw,16px);
+  border-radius:20px;border:2px dashed rgba(255,225,150,.68);
+  background:linear-gradient(120deg, rgba(255,236,186,.15), rgba(255,255,255,.05));
+  box-shadow:inset 0 0 0 1px rgba(255,225,150,.12);
+}
+.zone-tip img{
+  flex:0 0 auto;width:clamp(34px,3vw,56px);height:clamp(34px,3vw,56px);border-radius:50%;object-fit:cover;object-position:center 22%;
+  background:#fff8e8;box-shadow:0 0 0 2px #e9b949, 0 4px 10px rgba(0,0,0,.45);
+}
+.zone-tip p{margin:0;min-width:0;}
+.zone-tip .t1{font:400 clamp(12.5px,.98vw,17px)/1.28 var(--jua);color:#ffe6a8;word-break:keep-all;}
+.zone-tip .t2{margin-top:2px;font:600 clamp(10px,.72vw,12.5px)/1.32 var(--pre);color:#cfd6ff;word-break:keep-all;}
+
+footer{
+  position:relative;z-index:1;max-width:1880px;margin:clamp(7px,.7vw,11px) auto 0;
+  text-align:center;font:700 clamp(10px,.7vw,12.5px)/1.4 var(--pre);color:#cbb98f;
+  letter-spacing:.02em;
+}
+footer .g{color:#ffd97a;}
+
+/* ================= responsive ================= */
+@media (max-width:1180px){
+  .zones{grid-template-columns:1fr;}
+  .zone[data-zone="photo"] .zone-grid,
+  .zone[data-zone="cook"] .zone-grid,
+  .zone[data-zone="game"] .zone-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .zones.single .zone[data-zone="game"] .zone-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .zone-head .sub{display:none;}
+  .thumb{height:clamp(108px,16vh,190px);}
+}
+@media (max-width:760px){
+  body{padding:8px 9px 14px;}
+  .hero{
+    height:auto;display:flex;flex-direction:column;border-radius:22px;border-width:3px;
+    background:linear-gradient(180deg,#202b6c 0%, #141c4c 100%);
+    box-shadow:0 0 0 1.5px #5d3d10, 0 0 0 4px rgba(255,220,130,.18), 0 14px 30px rgba(0,0,0,.55);
+  }
+  .hero-art{position:relative;inset:auto;order:2;width:100%;}
+  .hero-art img{height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 52%;}
+  .hero::before{display:none;}
+  .hero-titles{position:relative;left:auto;top:auto;transform:none;order:1;width:100%;padding:11px 6px 9px;gap:3px;}
+  .kicker{font-size:10.5px;padding:4px 10px 3px;}
+  .logo{font-size:clamp(28px,8.8vw,36px);}
+  .tagline{font-size:11px;gap:.28em;}
+  .hero-corner{width:20px;height:20px;font-size:10px;border-width:1px;}
+  .hero-corner.tl{left:6px;top:6px;} .hero-corner.tr{right:6px;top:6px;}
+  .hero-corner.bl{left:6px;bottom:6px;} .hero-corner.br{right:6px;bottom:6px;}
+  .chips{
+    justify-content:flex-start;margin:8px -9px 10px;padding:2px 9px 6px;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+  }
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{font-size:13.5px;padding:8px 12px 7px;gap:5px;scroll-snap-align:start;box-shadow:0 2.5px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,235,170,.22);}
+  .chip .n{font-size:.64em;padding:2px 6px 1px;}
+  .zones{gap:10px;}
+  .zone{border-radius:22px;padding:8px 8px 10px;border-width:2px;box-shadow:0 0 0 1px #5d3d10, 0 5px 0 rgba(0,0,0,.3), 0 14px 22px rgba(0,0,0,.4), inset 0 0 40px rgba(4,8,30,.5);}
+  .zone::after{inset:4px;border-radius:17px;}
+  .zone-head{gap:6px;padding:1px 3px 7px;}
+  .zone-head .ico{font-size:13.5px;border-width:1.2px;box-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 10px rgba(255,210,120,.3);}
+  .zone-head h2{font-size:17.5px;}
+  .zone-head .count{font-size:12px;padding:3px 7px 2px;}
+  .zone-head .suitrow{font-size:10px;}
+  .zone[data-zone="photo"] .zone-grid,
+  .zone[data-zone="cook"] .zone-grid,
+  .zone[data-zone="game"] .zone-grid,
+  .zones.single .zone[data-zone="photo"] .zone-grid,
+  .zones.single .zone[data-zone="cook"] .zone-grid,
+  .zones.single .zone[data-zone="game"] .zone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+  .card{border-radius:15px;border-width:1.5px;box-shadow:0 0 0 1px #5d3d10, 0 3px 0 rgba(0,0,0,.32), 0 7px 12px rgba(0,0,0,.32);}
+  .card:hover{transform:none;box-shadow:0 0 0 1px #5d3d10, 0 3px 0 rgba(0,0,0,.32), 0 7px 12px rgba(0,0,0,.32);}
+  .card:hover .thumb img{transform:none;}
+  .card:active{transform:scale(.95);}
+  .thumb{height:auto;aspect-ratio:16/10;}
+  .thumb .suit{left:4px;top:4px;width:15px;height:15px;font-size:8px;border-width:1.2px;}
+  .open-pill{right:4px;bottom:4px;font-size:9px;padding:4px 6px 3px;}
+  .card .body{padding:5px 6px 6px;gap:2px;}
+  .card .name{font-size:13px;line-height:1.16;}
+  .card .desc{font-size:10px;-webkit-line-clamp:2;line-height:1.3;}
+  .card .tags{gap:2.5px;padding-top:3px;}
+  .card .tag{font-size:8.4px;padding:3px 4.5px 2.5px;}
+  .zones.single .zone .card .name{font-size:13px;}
+  .zones.single .zone .card .desc{font-size:10px;}
+  .zones.single .zone .thumb{height:auto;aspect-ratio:16/10;}
+  .card--wide{min-height:92px;}
+  .card--wide .thumb{flex:0 0 46%;height:94px;aspect-ratio:auto;min-height:0;}
+  .zones.single .card--wide{grid-column:span 2;flex-direction:row;}
+  .zones.single .card--wide .thumb{flex:0 0 46%;height:94px;aspect-ratio:auto;min-height:0;}
+  .zones.single .card--wide .open-pill{display:none;}
+  .zone-tip{border-radius:15px;padding:8px 9px;gap:7px;border-width:1.5px;}
+  .zone-tip img{width:30px;height:30px;}
+  .zone-tip .t1{font-size:11.5px;}
+  .zone-tip .t2{font-size:9.4px;margin-top:2px;}
+  .bg-deco .sp{opacity:.8;}
+  .bg-deco .p5,.bg-deco .p6{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true">
+  <div class="stars s1"></div><div class="stars s2"></div>
+  <span class="sym sp p1">♠</span><span class="sym sp p2">♥</span><span class="sym sp p3">♣</span><span class="sym sp p4">♦</span>
+  <span class="sym em p5">🌹</span><span class="sym em p6">🕰️</span><span class="sym em p7">🗝️</span><span class="sym em p8">🌹</span>
+</div>
+
+<header class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <img src="assets/alice-banner.webp" srcset="assets/alice-banner-s.webp 864w, assets/alice-banner.webp 1728w" sizes="(max-width:760px) 100vw, 1880px" alt="" width="1728" height="576" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-titles">
+    <span class="kicker">🗝️ 이상한 나라의 교실 놀이방 👑</span>
+    <h1 class="logo" aria-label="루시 플레이 LUCY PLAY"><span class="glyph" aria-hidden="true">♛</span><span aria-hidden="true">LUCY&nbsp;PLAY</span><span class="glyph" aria-hidden="true">♛</span></h1>
+    <p class="tagline"><span class="kr">루시 플레이</span><span class="sep">✦</span><span>카드를 누르면 <b>바로 열려요!</b></span><span class="sep">✦</span><span>앱 <b>13개</b></span></p>
+  </div>
+  <span class="hero-corner tl" aria-hidden="true">♠</span>
+  <span class="hero-corner tr red" aria-hidden="true">♥</span>
+  <span class="hero-corner bl" aria-hidden="true">♣</span>
+  <span class="hero-corner br red" aria-hidden="true">♦</span>
+</header>
+
+<nav class="chips" role="tablist" aria-label="구역 고르기">
+  <button type="button" class="chip" role="tab" data-filter="all" aria-selected="true">🌈 전체 보기 <span class="n">13</span></button>
+  <button type="button" class="chip" role="tab" data-filter="photo" aria-selected="false">📸 포토존 <span class="n">4</span></button>
+  <button type="button" class="chip" role="tab" data-filter="cook" aria-selected="false">👩‍🍳 꼬마 요리사 <span class="n">4</span></button>
+  <button type="button" class="chip" role="tab" data-filter="game" aria-selected="false">🎮 교실 대결 <span class="n">5</span></button>
+</nav>
+
+<main class="zones">
+
+  <!-- 📸 포토존 -->
+  <section class="zone" data-zone="photo" aria-labelledby="zh-photo">
+    <div class="zone-head">
+      <span class="ico" aria-hidden="true">📸</span>
+      <h2 id="zh-photo">포토존</h2>
+      <span class="count">4</span>
+      <span class="suitrow" aria-hidden="true"><i>♥</i><i>♦</i><i>♣</i><i>♠</i></span>
+      <span class="sub">찍고 · 꾸미고 · 저장!</span>
+    </div>
+    <div class="zone-grid">
+      <a class="card" data-zone="photo" data-id="newyears" href="https://lucyssam2000.github.io/lucy-newyears/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit red" aria-hidden="true">♥</span><img src="assets/thumbs/newyears.webp" alt="새해 포토카드 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">새해 포토카드</h3>
+          <p class="desc">2027 양머리·귀걸이 포토카드</p>
+          <div class="tags"><span class="tag">카메라</span><span class="tag">1학년 추천</span><span class="tag t2">인쇄</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="photo" data-id="memory" href="https://lucyssam2000.github.io/lucy-memory/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit red" aria-hidden="true">♦</span><img src="assets/thumbs/memory.webp" alt="추억 영상 만들기 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">추억 영상 만들기</h3>
+          <p class="desc">사진 넣고 딸깍! 추억 앨범 영상</p>
+          <div class="tags"><span class="tag">사진</span><span class="tag">영상</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="photo" data-id="birthday" href="https://lucyssam2000.github.io/lucy-birthday/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit" aria-hidden="true">♣</span><img src="assets/thumbs/birthday.webp" alt="생일 포토카드 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">생일 포토카드</h3>
+          <p class="desc">이름 쓰고 찍어서 바로 인쇄!</p>
+          <div class="tags"><span class="tag">카메라</span><span class="tag">생일</span><span class="tag t2">인쇄</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="photo" data-id="photo" href="https://lucyssam2000.github.io/lucy-photo/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit" aria-hidden="true">♠</span><img src="assets/thumbs/photo.webp" alt="추억네컷 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">추억네컷</h3>
+          <p class="desc">우리 반 네컷 사진관</p>
+          <div class="tags"><span class="tag">카메라</span><span class="tag">1학년 추천</span><span class="tag t2">4컷</span></div>
+        </div>
+      </a>
+    </div>
+    <div class="zone-tip">
+      <img src="assets/lucy-head.webp" alt="" width="510" height="510" loading="lazy" decoding="async">
+      <p><span class="t1">📸 찍고 → 꾸미고 → 저장! 세 번이면 끝!</span><br><span class="t2">🕰️ 서두르지 않아도 괜찮아요. 원하는 만큼 찍어요.</span></p>
+    </div>
+  </section>
+
+  <!-- 👩‍🍳 꼬마 요리사 전루시 시리즈 -->
+  <section class="zone" data-zone="cook" aria-labelledby="zh-cook">
+    <div class="zone-head">
+      <span class="ico" aria-hidden="true">👩‍🍳</span>
+      <h2 id="zh-cook">꼬마 요리사</h2>
+      <span class="count">4</span>
+      <span class="suitrow" aria-hidden="true"><i>♦</i><i>♣</i><i>♠</i><i>♥</i></span>
+      <span class="sub">전루시 시리즈 · 2팀 대결</span>
+    </div>
+    <div class="zone-grid">
+      <a class="card" data-zone="cook" data-id="maratang" href="https://lucyssam2000.github.io/lucy-maratang/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit red" aria-hidden="true">♦</span><img src="assets/thumbs/maratang.webp" alt="마라탕 만들기 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">🍲 마라탕 만들기</h3>
+          <p class="desc">재료 10종 담고 맵기 4단계 대결</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">1학년 추천</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="cook" data-id="ggoci" href="https://lucyssam2000.github.io/lucy-ggoci/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit" aria-hidden="true">♣</span><img src="assets/thumbs/ggoci.webp" alt="꼬지 숯불구이 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">🍢 꼬지 숯불구이</h3>
+          <p class="desc">숲속 모닥불에서 순서대로 꽂고 종!</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">손가락</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="cook" data-id="bakery" href="https://lucyssam2000.github.io/lucy-bakery/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit" aria-hidden="true">♠</span><img src="assets/thumbs/bakery.webp" alt="따끈따끈 베이커리 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">🍰 따끈따끈 베이커리</h3>
+          <p class="desc">꾹~ 눌렀다 황금 타이밍에 손 떼기</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">타이밍</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="cook" data-id="cakehouse" href="https://lucyssam2000.github.io/lucy-cakehouse/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit red" aria-hidden="true">♥</span><img src="assets/thumbs/cakehouse.webp" alt="할머니 손맛 케이크 하우스 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">👵 할머니 손맛 케이크 하우스</h3>
+          <p class="desc">빙글빙글 휘핑해 케이크 완성!</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">휘핑</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+    </div>
+    <div class="zone-tip">
+      <img src="assets/lucy-head.webp" alt="" width="510" height="510" loading="lazy" decoding="async">
+      <p><span class="t1">👩‍🍳 꼬마 요리사 전루시 4종은 모두 2팀 대결!</span><br><span class="t2">🗝️ 30초 · 1분 · 2분 중에 골라서 시작해요.</span></p>
+    </div>
+  </section>
+
+  <!-- 🎮 교실 대결 게임존 -->
+  <section class="zone" data-zone="game" aria-labelledby="zh-game">
+    <div class="zone-head">
+      <span class="ico" aria-hidden="true">🎮</span>
+      <h2 id="zh-game">교실 대결 게임존</h2>
+      <span class="count">5</span>
+      <span class="suitrow" aria-hidden="true"><i>♠</i><i>♥</i><i>♦</i><i>♣</i></span>
+      <span class="sub">둘로 나눠 한 판!</span>
+    </div>
+    <div class="zone-grid">
+      <a class="card" data-zone="game" data-id="convenience" href="https://lucyssam2000.github.io/lucy-convenience/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit" aria-hidden="true">♠</span><img src="assets/thumbs/convenience.webp" alt="한밤중 편의점 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">🌙 한밤중 편의점</h3>
+          <p class="desc">밤의 편의점, 주문서 담기 대결</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">1학년 추천</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="game" data-id="goguma" href="https://lucyssam2000.github.io/lucy-goguma/" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit red" aria-hidden="true">♥</span><img src="assets/thumbs/goguma.webp" alt="겨울밤 군고구마 트럭 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">🍠 겨울밤 군고구마 트럭</h3>
+          <p class="desc">돌아가는 통에서 군고구마 꺼내기!</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">손가락</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="game" data-id="bungeobbang" href="https://muse.ai/s/bungeobbang-jangsa-lxb6xcxcbw3mtxb/X2ymoFp1pJIWDB99gOPEsGdiR_-ULEKw4GzhZBb_MpI" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit red" aria-hidden="true">♦</span><img src="assets/thumbs/bungeobbang.webp" alt="붕어빵 장사 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">🐟 붕어빵 장사</h3>
+          <p class="desc">타이밍 맞춰 뒤집고 손님 대접하기</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">타이밍</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+      <a class="card" data-zone="game" data-id="picasso" href="https://muse.ai/s/pikaso-vs-syagal-geurim-daegyeol-mxk6xcxmgxnxfmxxxo/TNrK3cUoSCwT3qBIvG8SQHvXyKlwBygm4io-Su1iMvU" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit" aria-hidden="true">♣</span><img src="assets/thumbs/picasso.webp" alt="피카소 vs 샤갈 미술학원 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">🎨 피카소 vs 샤갈 미술학원</h3>
+          <p class="desc">두 화가 팀의 창의력 그림 대결!</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">그림</span><span class="tag t2">창의력</span></div>
+        </div>
+      </a>
+      <a class="card card--wide" data-zone="game" data-id="steps" href="https://muse.ai/s/muhanyi-gyedan-daegyeol-lr6xasxoxhxzxskxx/Or1LaBwW-y1sF1eJOe6irbBcXwrXDPHJi_rzHnA5bS0" target="_blank" rel="noopener">
+        <div class="thumb"><span class="suit red" aria-hidden="true">♥</span><img src="assets/thumbs/steps.webp" alt="무한의 스탭 미리보기" width="640" height="400" decoding="async"><span class="open-pill">열기 ▶</span></div>
+        <div class="body">
+          <h3 class="name">🪜 무한의 스탭</h3>
+          <p class="desc">30초 릴레이 우주 계단 오르기!</p>
+          <div class="tags"><span class="tag">2팀 대결</span><span class="tag">릴레이</span><span class="tag t2">음악</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer><span class="g">✦</span> 루시 플레이 (LUCY PLAY) · 이상한 나라의 교실 놀이방 · 카드 13장 <span class="g">✦</span></footer>
+
+<noscript><p style="text-align:center;font-weight:700;color:#ffe9b8;">카드를 누르면 바로 열려요! (구역 필터는 자바스크립트로 동작해요)</p></noscript>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var zones = Array.prototype.slice.call(document.querySelectorAll('.zone'));
+  var wrap  = document.querySelector('.zones');
+  var current = 'all';
+
+  function setFilter(f){
+    if (f === current) return;
+    current = f;
+    chips.forEach(function(c){
+      c.setAttribute('aria-selected', c.dataset.filter === f ? 'true' : 'false');
+    });
+    wrap.classList.toggle('single', f !== 'all');
+    zones.forEach(function(z){
+      var show = (f === 'all' || z.dataset.zone === f);
+      if (show){
+        z.hidden = false;
+        z.style.animation = 'none';
+        void z.offsetWidth;
+        z.style.animation = '';
+      } else {
+        z.hidden = true;
+      }
+    });
+    if (f !== 'all') {
+      var nav = document.querySelector('.chips');
+      var y = nav.getBoundingClientRect().top + window.pageYOffset - 6;
+      try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch(e){ window.scrollTo(0, Math.max(0, y)); }
+    }
+  }
+
+  chips.forEach(function(c, i){
+    c.addEventListener('click', function(){ setFilter(c.dataset.filter); });
+    c.addEventListener('keydown', function(e){
+      var k = e.key, next = null;
+      if (k === 'ArrowRight' || k === 'ArrowDown') next = chips[(i + 1) % chips.length];
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') next = chips[(i - 1 + chips.length) % chips.length];
+      else if (k === 'Home') next = chips[0];
+      else if (k === 'End') next = chips[chips.length - 1];
+      if (next){ e.preventDefault(); next.focus(); setFilter(next.dataset.filter); }
+    });
+  });
+
+  // 화살표 키로 카드 사이 이동 (전자칠판 키보드)
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var a = document.activeElement;
+    if (!a || !a.classList || !a.classList.contains('card')) return;
+    var vis = cards.filter(function(c){ return !c.closest('.zone').hidden; });
+    var idx = vis.indexOf(a);
+    if (idx < 0) return;
+    var n = e.key === 'ArrowRight' ? idx + 1 : idx - 1;
+    if (vis[n]){ e.preventDefault(); vis[n].focus(); }
+  });
+
+  // 카드 드래그 방지 (전자칠판에서 실수로 끌어가는 것 방지)
+  document.addEventListener('dragstart', function(e){ if (e.target && e.target.closest && e.target.closest('.card')) e.preventDefault(); });
+
+  // ?zone=photo|cook|game 딥링크 지원
+  try {
+    var q = new URLSearchParams(location.search).get('zone');
+    if (q && ['photo','cook','game'].indexOf(q) >= 0) setFilter(q);
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
