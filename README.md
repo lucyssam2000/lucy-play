@@ -1,15 +1,15 @@
 # 🎡 루시 플레이 (LUCY PLAY)
 
-루시 쌤의 교실 웹앱과 게임 13종을 한눈에 모아 놓은 **이상한 나라의 앨리스** 콘셉트의 교실 놀이방 포털입니다.
+루시 쌤의 교실 웹앱과 게임 14종 + 🏠 놀이하우스를 한눈에 모아 놓은 **이상한 나라의 앨리스** 콘셉트의 교실 놀이방 포털입니다.
 별빛 가득한 장미 정원에서 앨리스 복장(하늘색 퍼프 소매 원피스·하얀 둥근 카라·하양 앞치마·분홍 리본 머리띠·하늘색 구두)의 루시가 시계 든 흰 토끼·카드 병정들과 함께 3단 케이크와 꽃무늬 찻잔으로 **티파티(다과회)**를 즐기고, 오른쪽 금 프레임에는 하트 여왕님 왕관이 빛납니다.
 
 - 주소: https://lucyssam2000.github.io/lucy-play/
 - 전자칠판(1920×1080)과 스마트폰(390×844)에 모두 맞춘 반응형 단일 `index.html`
 - 카드를 누르면 새 탭에서 해당 앱이 바로 열립니다 (`target="_blank" rel="noopener"`)
 
-## 구역과 앱 (13종)
+## 4구역과 앱 (14종 + 🏠 플레이하우스)
 
-### 📸 포토존 (4)
+### 1구역 · 📸 포토존 — 사진 찍기 (4)
 | 앱 | 주소 |
 |---|---|
 | 새해 포토카드 | https://lucyssam2000.github.io/lucy-newyears/ |
@@ -17,7 +17,7 @@
 | 생일 포토카드 | https://lucyssam2000.github.io/lucy-birthday/ |
 | 추억네컷 | https://lucyssam2000.github.io/lucy-photo/ |
 
-### 👩‍🍳 꼬마 요리사 전루시 시리즈 (4)
+### 2구역 · 👩‍🍳 꼬마 요리사 시리즈 (4)
 | 앱 | 주소 |
 |---|---|
 | 🍲 마라탕 만들기 | https://lucyssam2000.github.io/lucy-maratang/ |
@@ -25,7 +25,7 @@
 | 🍰 따끈따끈 베이커리 | https://lucyssam2000.github.io/lucy-bakery/ |
 | 👵 할머니 손맛 케이크 하우스 | https://lucyssam2000.github.io/lucy-cakehouse/ |
 
-### 🎮 교실 대결 게임존 (5)
+### 3구역 · 🎮 교실 대결 게임존 (6) — 데스크톱 3열 × 2줄 / 모바일 2열
 | 앱 | 주소 |
 |---|---|
 | 🌙 한밤중 편의점 | https://lucyssam2000.github.io/lucy-convenience/ |
@@ -33,14 +33,29 @@
 | 🐟 붕어빵 장사 | https://muse.ai/s/bungeobbang-jangsa-lxb6xcxcbw3mtxb/X2ymoFp1pJIWDB99gOPEsGdiR_-ULEKw4GzhZBb_MpI |
 | 🎨 피카소 vs 샤갈 미술학원 | https://muse.ai/s/pikaso-vs-syagal-geurim-daegyeol-mxk6xcxmgxnxfmxxxo/TNrK3cUoSCwT3qBIvG8SQHvXyKlwBygm4io-Su1iMvU |
 | 🌱 무한 쑥쑥 계단 | https://lucyssam2000.github.io/lucy-ssukssuk/ |
+| 📦 파리 꼬팡! | https://lucyssam2000.github.io/lucy-kkopang/ |
 
+> 📦 **파리 꼬팡!** — 파리 에펠탑 골목을 꼬팡 트럭으로 달리며 택배를 휙 던져 배달하는 30초 2팀 대결 게임!
 > 🌱 **무한 쑥쑥 계단** — 4월 봄 뉴욕 첼시 빨간 벽돌 계단을 걸어 오르며 브로콜리·시금치 파워로 건강 수명을 늘리는 2팀 대결 게임!
+
+### 4구역 · 🏠 혼자 놀기 · 루시의 플레이하우스 (준비 중)
+- 1인 플레이 통합 월드 `lucy-playhouse` 제작 전 **오픈 준비 중 티저**입니다.
+- 일반 직사각형 카드 대신 **초록 지붕 뉴저지 3층 하얀 집 단면도**(인라인 SVG)로, 집 안의 방들을 미니 라벨로 보여 줍니다:
+  ⭐ 다락방 · 👗 드레스방 · 💄 화장방 · 👑 액세서리방 · 🫧 슬라임방 · 🎨 미술방 · 🛏 루시방 · 🧸 장난감방 · 🍽 주방/거실 · 🫖 티파티방 · 🧺 지하실 세탁실 · ⛺ 뒤뜰·텐트 · 🚗 앞마당·올드 비틀
+- 앞마당에는 커다란 봄 가로수(벚꽃 송이), 잔디밭·정원 길, 노란 올드 비틀, 텐트, 4~5월 봄 햇살이 있습니다.
+- 집 전체가 클릭 버튼(`#houseBtn`)이고, 누르면 **"🏠 곧 문이 열려요!" 미리보기 모달**(`#houseModal`)이 열립니다. Esc·배경·✕·닫기로 닫히고, 404·콘솔 오류 없이 안내만 합니다.
+
+## ✨ 밤의 정원 효과
+- **웜라이트 페어리 라이트**: 상단 배너 처마·정원 라인(`.fairy-top`)과 하단(`.fairy-bottom`), 플레이하우스 지붕 처마·마당 가랜드에 전구가 걸려 있고, 전구마다 `animation-delay`가 달라 물결치듯 은은하게 딤↔반짝입니다 (`#ffe599` / `#ffd166`). 전부 `pointer-events:none`.
+- **배너 랜턴·별 전구 글로우**: 티파티 배너 원본 좌표(1728×576)에 맞춘 `.hero-lights` SVG 오버레이로 왼쪽 꽃 아치 아래 랜턴 2개, 아치의 매달린 별 전구들에 웜골드 글로우가 서로 다른 주기로 깜빡입니다.
+- **통합 별빛 레이어**: 배너 상단을 `mask-image`로 부드럽게 페더링해 남색 제목 영역과 정원이 한 장의 밤 정원으로 이어지고, `.hero-stars` 별빛 포인트가 남색 밤하늘과 정원 위에서 반짝입니다.
+- **🍃 밤바람 소리 버튼** (`#ambBtn`, 배너 우측 상단 / 모바일 우측 하단): 탭하면 Web Audio API로 필터된 핑크노이즈 바람 소리(사라락~, 느린 LFO로 사그락임)와 가끔 멀리서 들리는 작은 오르골 화음(에코 포함)이 켜지고, 다시 누르면 꺼집니다. 브라우저 정책상 사용자 탭 후에만 소리가 나며, 소리 파일 없이 합성합니다.
 
 ## 기능
 
-- 상단 **필터 칩**(`전체 보기` · `📸 포토존` · `👩‍🍳 꼬마 요리사` · `🎮 교실 대결`)으로 한 구역만 크게 펼쳐 보기
-- `?zone=photo` / `?zone=cook` / `?zone=game` 주소로 특정 구역만 바로 열기
-- 키보드 ← → 로 카드 이동, 칩에서는 ← → / Home / End
+- 상단 **필터 칩**(`전체 보기` · `📸 포토존` · `👩‍🍳 꼬마 요리사` · `🎮 교실 대결` · `🏠 혼자 놀기`)으로 한 구역만 크게 펼쳐 보기
+- `?zone=photo` / `?zone=cook` / `?zone=game` / `?zone=playhouse` 주소로 특정 구역만 바로 열기
+- 키보드 ← → 로 카드 이동, 칩에서는 ← → / Home / End, Esc로 하우스 모달 닫기
 - 카드 터치감: 드래그·길게 누르기·글자 선택 방지 (`user-select:none`, `-webkit-tap-highlight-color:transparent`)
 - 내장 폰트: `Jua`(제목·배지) + `Pretendard`(본문) — `assets/fonts/`의 로컬 파일
 - 스마트폰 홈 화면에 추가하면 설치된 앱처럼 열림 (`display: standalone`, 금색 왕관·분홍 리본·금색 `LUCY`/`PLAY` 아이콘 사용)
@@ -48,17 +63,17 @@
 ## 구성
 
 ```
-index.html                  포털 본체 (HTML + CSS + JS 한 파일)
+index.html                  포털 본체 (HTML + CSS + JS + 인라인 SVG 한 파일)
 manifest.webmanifest        홈 화면 앱(PWA) 매니페스트 — 이름·아이콘·테마색(#0e1538)
 assets/
-  icon-192.png / icon-512.png              홈 화면 아이콘 (purpose any, 남색 별빛 배경 가득 + 금색 왕관·분홍 리본 + 금색 LUCY / P L A Y)
-  icon-maskable-192.png / -512.png         안드로이드 적응형 아이콘 (purpose maskable, 안전 영역 80% 원 안에 왕관·LUCY·PLAY)
+  icon-192.png / icon-512.png              홈 화면 아이콘 (purpose any)
+  icon-maskable-192.png / -512.png         안드로이드 적응형 아이콘 (purpose maskable)
   apple-touch-icon.png                     iOS 홈 화면 아이콘 (180×180)
   alice-banner.webp         상단 티파티 배너 일러스트 (1728×576)
   alice-banner-s.webp       모바일용 배너 (864×288)
   lucy-head.webp            앨리스 루시 얼굴 배지 (510×510)
   fonts/                    Jua-Regular.ttf · PretendardVariable.woff2
-  thumbs/*.webp             카드 미리보기 13종 (640×400)
+  thumbs/*.webp             카드 미리보기 14종 (640×400, kkopang.webp 포함)
 README.md
 ```
 
@@ -69,4 +84,4 @@ README.md
 
 ## 배포
 
-`main` 브랜치에 푸시하면 GitHub Pages(`https://lucyssam2000.github.io/lucy-play/`)로 배포됩니다.
+`main`과 `gh-pages` 브랜치에 푸시하면 GitHub Pages(`https://lucyssam2000.github.io/lucy-play/`)로 배포됩니다.
