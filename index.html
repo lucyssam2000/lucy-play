@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0e1538">
 <title>🎡 루시 플레이 (LUCY PLAY) — 이상한 나라의 교실 놀이방</title>
-<meta name="description" content="루시 쌤의 교실 웹앱과 게임 14종을 한눈에! 토끼굴을 따라 들어간 여왕님의 궁전 놀이방 — 1구역 포토존 · 2구역 꼬마 요리사 시리즈 · 3구역 교실 대결 게임존 · 4구역 혼자 놀기 루시의 플레이하우스.">
+<meta name="description" content="루시 쌤의 교실 웹앱과 게임 14종을 한눈에! 토끼굴을 따라 들어간 여왕님의 궁전 놀이방 — 1구역 포토존 · 2구역 꼬마 요리사 시리즈 · 3구역 교실 대결 게임존 · 4구역 루시의 플레이하우스에서 함께 놀아요.">
 <meta property="og:title" content="🎡 루시 플레이 (LUCY PLAY)">
 <meta property="og:description" content="토끼굴을 따라 들어간 이상한 나라의 교실 놀이방 — 카드를 누르면 바로 열려요!">
 <meta property="og:type" content="website">
@@ -107,16 +107,19 @@ img{-webkit-user-drag:none;user-drag:none;}
 .fbulb.cream .core{fill:#fff2bd;}
 @keyframes bulbWave{0%,100%{opacity:.3;} 38%{opacity:1;} 55%{opacity:.88;} 72%{opacity:.48;}}
 
-/* ---------- 🎷 보사노바 밤바람 (보사노바 재즈 + 사라락 미풍) 토글 ---------- */
+/* ---------- 🍃 바람 · 🎷 재즈 개별 토글 + 🎚️ 볼륨 팝오버 ---------- */
+.amb-dock{
+  position:absolute;z-index:6;top:clamp(10px,1.3vh,16px);right:clamp(46px,3.5vw,60px);
+  display:flex;align-items:center;gap:5px;
+}
 .amb-btn{
-  position:absolute;z-index:5;top:clamp(10px,1.3vh,16px);right:clamp(46px,3.5vw,60px);
-  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;
   font:400 clamp(10.5px,.76vw,13.5px)/1 var(--jua);color:#ffe9b8;letter-spacing:.02em;
   padding:clamp(6px,.5vw,8px) clamp(9px,.8vw,13px) clamp(5px,.45vw,7px);border-radius:999px;
   border:1.5px solid rgba(233,185,73,.85);
   background:linear-gradient(180deg, rgba(22,34,86,.88), rgba(10,18,50,.9));
   box-shadow:0 2px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,235,170,.22), 0 0 14px rgba(255,205,100,.18);
-  transition:transform .15s, box-shadow .2s, background .2s, color .2s;
+  transition:transform .15s, box-shadow .2s, background .2s, color .2s, border-color .2s;
   touch-action:manipulation;appearance:none;-webkit-appearance:none;
 }
 .amb-btn:hover{transform:translateY(-2px);border-color:#ffe39a;color:#fff6dc;}
@@ -133,6 +136,43 @@ img{-webkit-user-drag:none;user-drag:none;}
 .amb-btn[aria-pressed="true"] .amb-ico{animation:ambSway 2.8s ease-in-out infinite;}
 @keyframes noteBob{0%,100%{transform:translateY(1px) rotate(-6deg);}50%{transform:translateY(-3px) rotate(8deg);}}
 @keyframes ambSway{0%,100%{transform:rotate(-6deg) translateY(0);}50%{transform:rotate(7deg) translateY(-1px);}}
+.amb-dock .amb-mix-btn{border-style:dashed;border-color:rgba(233,185,73,.7);padding-left:clamp(8px,.7vw,11px);padding-right:clamp(8px,.7vw,11px);}
+.amb-dock .amb-mix-btn[aria-expanded="true"]{
+  border-style:solid;border-color:#ffe39a;color:#fff6dc;
+  box-shadow:0 2px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,235,170,.3), 0 0 18px rgba(255,205,100,.45);
+  background:linear-gradient(180deg, rgba(44,60,128,.95), rgba(16,26,66,.95));
+}
+.mix-panel{
+  position:absolute;top:calc(100% + 9px);right:0;z-index:7;width:250px;
+  display:flex;flex-direction:column;gap:9px;padding:11px 13px 12px;border-radius:16px;
+  background:linear-gradient(180deg, rgba(24,36,92,.97), rgba(11,19,52,.98));
+  border:1.5px solid rgba(233,185,73,.92);
+  box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,235,170,.22), 0 0 22px rgba(255,205,100,.18);
+  animation:mixPop .18s ease-out;transform-origin:top right;
+}
+@keyframes mixPop{from{opacity:0;transform:translateY(-5px) scale(.97);}to{opacity:1;transform:none;}}
+.mix-title{display:flex;align-items:center;gap:5px;font:400 12px/1 var(--jua);color:#ffd97a;letter-spacing:.03em;padding-bottom:7px;border-bottom:1px dashed rgba(233,185,73,.35);}
+.mix-row{display:flex;align-items:center;gap:8px;}
+.mix-name{flex:0 0 50px;display:inline-flex;align-items:center;gap:4px;font:400 12.5px/1 var(--jua);color:#fff4d8;}
+.mix-val{flex:0 0 34px;text-align:right;font:700 11px/1 var(--pre);color:#ffe09a;font-variant-numeric:tabular-nums;}
+.mix-row input[type="range"]{
+  -webkit-appearance:none;appearance:none;flex:1 1 auto;min-width:0;height:20px;margin:0;
+  background:transparent;cursor:pointer;--fill:50%;touch-action:manipulation;
+}
+.mix-row input[type="range"]::-webkit-slider-runnable-track{
+  height:6px;border-radius:999px;
+  background:linear-gradient(90deg,#f6c655 0%,#ffcf7a var(--fill),rgba(255,255,255,.16) var(--fill),rgba(255,255,255,.16) 100%);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.45);
+}
+.mix-row input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-4.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fffbe6,#f6c655 62%,#d29a2e);
+  border:1.5px solid #6b4410;box-shadow:0 1px 3px rgba(0,0,0,.5), 0 0 8px rgba(255,205,100,.55);
+}
+.mix-row input[type="range"]:focus-visible{outline:2px solid #ffe39a;outline-offset:2px;border-radius:999px;}
+.mix-row input[type="range"]::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.16);}
+.mix-row input[type="range"]::-moz-range-progress{height:6px;border-radius:999px;background:linear-gradient(90deg,#f6c655,#ffcf7a);}
+.mix-row input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#f6c655;border:1.5px solid #6b4410;}
 .hero::before{
   content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
@@ -365,7 +405,7 @@ img{-webkit-user-drag:none;user-drag:none;}
 .zone-tip .t1{font:400 clamp(12.5px,.98vw,17px)/1.28 var(--jua);color:#ffe6a8;word-break:keep-all;}
 .zone-tip .t2{margin-top:2px;font:600 clamp(10px,.72vw,12.5px)/1.32 var(--pre);color:#cfd6ff;word-break:keep-all;}
 
-/* ---------- 4구역 · 🏠 혼자 놀기 · 루시의 플레이하우스 (수채화 뉴저지 초록 지붕 집 포스터) ---------- */
+/* ---------- 4구역 · 🏠 루시의 플레이하우스에서 함께 놀아요 (수채화 뉴저지 초록 지붕 집 포스터) ---------- */
 .zone[data-zone="playhouse"] .zone-head h2{font-size:clamp(15px,1.16vw,22px);}
 .zone-head .count.open{background:linear-gradient(135deg,#d8ffe2 0%,#8ce8a4 60%,#f6d365 100%);color:#14532d;letter-spacing:.04em;padding:4px 9px 3px;box-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 14px rgba(140,232,164,.5);}
 .house-btn{
@@ -461,6 +501,95 @@ img{-webkit-user-drag:none;user-drag:none;}
 }
 .house-btn:hover .house-cta{background:#fff8d6;transform:translateY(-2px);}
 .house-note{margin:0;max-width:480px;font:700 clamp(10.5px,.78vw,13px)/1.35 var(--pre);color:#8a6a4a;word-break:keep-all;}
+
+/* ---------- 🏡 플레이하우스 카드: 낮/노을/밤 자동 테마 · 포치 꼬마전구 가랜드 · 나뭇잎 ---------- */
+#zh-playhouse{white-space:normal;word-break:keep-all;line-height:1.12;}
+.house-art{--lamp-op:.62;--win-op:0;--star-op:0;background:#eaf5ff;}
+.house-art[data-theme="day"]{--lamp-op:.62;--win-op:0;--star-op:0;}
+.house-art[data-theme="sunset"]{--lamp-op:.86;--win-op:.44;--star-op:.18;}
+.house-art[data-theme="night"]{--lamp-op:1;--win-op:.96;--star-op:1;background:#0c1234;}
+.house-art img{transition:transform .55s ease;}
+.house-art[data-theme="day"] img{filter:none;}
+.house-art[data-theme="sunset"] img{filter:brightness(.96) saturate(1.06) sepia(.08);}
+.house-art[data-theme="night"] img{filter:brightness(.58) saturate(.88);}
+.house-weather{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease;}
+.house-art[data-theme="sunset"] .house-weather{
+  opacity:1;mix-blend-mode:soft-light;
+  background:
+    radial-gradient(75% 60% at 86% 10%, rgba(255,205,120,.95) 0%, rgba(255,170,100,.5) 36%, rgba(255,150,110,0) 72%),
+    linear-gradient(180deg, rgba(255,160,96,.62) 0%, rgba(255,182,116,.42) 42%, rgba(190,120,150,.34) 76%, rgba(70,52,120,.45) 100%);
+}
+.house-art[data-theme="sunset"] .house-weather::after{
+  content:'';position:absolute;inset:0;mix-blend-mode:multiply;
+  background:linear-gradient(180deg, rgba(255,214,150,.28) 0%, rgba(255,190,130,.14) 45%, rgba(120,80,120,.22) 100%);
+}
+.house-art[data-theme="night"] .house-weather{
+  opacity:1;
+  background:
+    radial-gradient(55% 42% at 80% 10%, rgba(255,232,170,.16) 0%, rgba(255,232,170,0) 70%),
+    linear-gradient(180deg, rgba(9,15,50,.72) 0%, rgba(12,20,62,.52) 36%, rgba(16,24,68,.36) 68%, rgba(8,12,40,.5) 100%);
+}
+/* 🌙 밤 창문 불빛 + 별 */
+.house-life{position:absolute;inset:0;z-index:2;pointer-events:none;}
+.win-glow{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);opacity:var(--win-op,0);
+  border-radius:16% / 10%;mix-blend-mode:screen;transition:opacity .7s ease;
+  background:
+    linear-gradient(90deg, transparent 45%, rgba(122,68,18,.55) 45% 55%, transparent 55%),
+    linear-gradient(180deg, transparent 46%, rgba(122,68,18,.5) 46% 54%, transparent 54%),
+    radial-gradient(ellipse at 50% 42%, #fff4c8 0%, #ffd87e 55%, #ffb54c 100%);
+  box-shadow:0 0 14px 2px rgba(255,196,92,.55), 0 0 30px 8px rgba(255,168,60,.28);
+  animation:winFlicker 6.5s ease-in-out var(--d,0s) infinite;
+}
+@keyframes winFlicker{0%,100%{filter:brightness(1);}42%{filter:brightness(1.14);}58%{filter:brightness(.93);}}
+.house-star{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;opacity:var(--star-op,0);transition:opacity .7s ease;pointer-events:none;}
+.house-star::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,#fffbe6 0%,#fff2b0 45%,rgba(255,230,150,0) 78%);
+  box-shadow:0 0 5px 1px rgba(255,240,180,.8);
+  animation:starTwinkleSoft var(--t,3s) ease-in-out var(--d,0s) infinite;
+}
+@keyframes starTwinkleSoft{0%,100%{opacity:.25;transform:scale(.72);}45%{opacity:1;transform:scale(1.15);}62%{opacity:.7;transform:scale(.95);}}
+/* 🌿 가로수 나뭇잎 클러스터 + 흩날리는 잎사귀 */
+.tree-overlay{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible;}
+.house-art[data-theme="sunset"] .tree-overlay{filter:brightness(.92) sepia(.12);}
+.house-art[data-theme="night"] .tree-overlay{filter:brightness(.6) saturate(.78);}
+.leaf-cluster{transform-box:fill-box;transform-origin:50% 62%;animation:leafSway var(--sd,7s) ease-in-out var(--sdel,0s) infinite;opacity:.8;transition:opacity .7s ease;}
+@keyframes leafSway{0%,100%{transform:rotate(-1.7deg) scale(1);}50%{transform:rotate(2deg) scale(1.018);}}
+.tl-drift{opacity:0;animation:leafDrift var(--t,12s) linear var(--d,0s) infinite;will-change:transform,opacity;}
+@keyframes leafDrift{
+  0%{transform:translate(0,0) rotate(0deg);opacity:0;}
+  9%{opacity:.9;}
+  25%{transform:translate(calc(var(--dx) * .27px + var(--sway) * .6px), calc(var(--dy) * .25px)) rotate(calc(var(--r) * .26deg));}
+  50%{transform:translate(calc(var(--dx) * .5px - var(--sway) * .8px), calc(var(--dy) * .5px)) rotate(calc(var(--r) * .5deg));}
+  75%{transform:translate(calc(var(--dx) * .74px + var(--sway) * .7px), calc(var(--dy) * .74px)) rotate(calc(var(--r) * .74deg));opacity:.82;}
+  100%{transform:translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)) rotate(calc(var(--r) * 1deg));opacity:0;}
+}
+/* ✨ 포치 랜턴 글로우 + 꼬마전구 가랜드 (처마·기둥 5개·계단 난간, 장식 전용) */
+.house-glow{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--lamp-op,.62);transition:opacity .7s ease;}
+.porch-garland{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
+.pg-wire{fill:none;stroke:#7a5528;stroke-width:.3;stroke-linecap:round;stroke-linejoin:round;opacity:.6;}
+.pg-bulb{transform-box:fill-box;transform-origin:center;animation:bulbGlow var(--t,2.8s) ease-in-out var(--d,0s) infinite;}
+@keyframes bulbGlow{0%,100%{opacity:.36;transform:scale(.84);}42%{opacity:1;transform:scale(1.16);}62%{opacity:.76;transform:scale(.98);}}
+.house-art[data-theme="night"] .porch-lantern{animation-duration:3.2s;}
+.house-art[data-theme="night"] .pg-bulb{filter:drop-shadow(0 0 1.1px rgba(255,214,120,.9));}
+.house-art[data-theme="night"] .win-glow{animation-duration:5s;}
+/* ☀️/🌇/🌙 낮·노을·밤 테마 전환 버튼 (카드 왼쪽 위 모서리) */
+.house-theme-btn{
+  position:absolute;left:8px;top:8px;z-index:5;display:inline-flex;align-items:center;gap:4px;
+  padding:6px 10px 5px;border-radius:999px;cursor:pointer;pointer-events:auto;
+  font:400 clamp(10px,.72vw,12.5px)/1 var(--jua);color:#fff4d8;letter-spacing:.02em;
+  background:rgba(16,24,64,.5);border:1px solid rgba(255,236,190,.55);
+  box-shadow:0 1px 4px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:background .2s, transform .15s, border-color .2s;
+  touch-action:manipulation;
+}
+.house-theme-btn:hover{background:rgba(28,40,96,.72);border-color:#ffe39a;transform:translateY(-1px);}
+.house-theme-btn:active{transform:scale(.95);}
+.house-theme-btn:focus-visible{outline:2px solid #ffe39a;outline-offset:2px;}
+.house-theme-btn .ht-ico{font-size:1.15em;line-height:1;}
+.house-theme-btn .ht-txt{opacity:.92;}
 .zones.single .zone[data-zone="playhouse"] .house-btn{width:min(100%,720px);margin:0 auto;flex:0 0 auto;}
 
 footer{
@@ -498,7 +627,16 @@ footer .g{color:#ffd97a;}
   .hero::before{display:none;}
   .fairy svg.fairy-wide,.hero-stars.fairy-wide{display:none;}
   .fairy svg.fairy-narrow,.hero-stars.fairy-narrow{display:block;}
-  .amb-btn{top:auto;bottom:30px;right:8px;font-size:10px;padding:5px 8px 4px;gap:3px;}
+  .amb-dock{
+    position:relative;top:auto;right:auto;order:3;width:100%;justify-content:center;gap:6px;
+    padding:8px 8px 10px;background:rgba(8,14,40,.42);border-top:1px solid rgba(233,185,73,.26);
+  }
+  .amb-btn{font-size:12px;padding:9px 12px 8px;gap:4px;}
+  .mix-panel{
+    top:auto;bottom:calc(100% + 4px);right:auto;left:0;width:min(302px,calc(100% - 16px));margin:0 auto;
+    transform-origin:bottom center;animation-name:mixPopUp;
+  }
+  @keyframes mixPopUp{from{opacity:0;transform:translateY(5px) scale(.97);}to{opacity:1;transform:none;}}
   .hero-titles{position:relative;left:auto;top:auto;transform:none;order:1;width:100%;padding:11px 6px 9px;gap:3px;}
   .kicker{font-size:10.5px;padding:4px 10px 3px;}
   .logo{font-size:clamp(28px,8.8vw,36px);}
@@ -549,7 +687,10 @@ footer .g{color:#ffd97a;}
   .zones.single .zone[data-zone="playhouse"] .house-btn{width:100%;}
   .house-ribbon{right:7px;top:7px;font-size:9.5px;padding:5px 8px 4px;}
   .house-page{gap:7px;padding:10px 8px 12px;}
-  .house-title{font-size:17px;}
+  .zone[data-zone="playhouse"] .zone-head h2{font-size:13.5px;line-height:1.14;flex:0 1 auto;min-width:0;}
+  .zone[data-zone="playhouse"] .zone-head .suitrow{display:none;}
+  .house-theme-btn{left:6px;top:6px;padding:8px 10px 7px;font-size:10.5px;}
+    .house-title{font-size:17px;}
   .house-sub{font-size:11.5px;}
   .house-chips{gap:4.5px;max-width:none;}
   .room-chip{font-size:11.5px;padding:6px 8px 5px;}
@@ -711,9 +852,30 @@ footer .g{color:#ffd97a;}
   <span class="hero-corner tr red" aria-hidden="true">♥</span>
   <span class="hero-corner bl" aria-hidden="true">♣</span>
   <span class="hero-corner br red" aria-hidden="true">♦</span>
-  <button type="button" class="amb-btn" id="ambBtn" aria-pressed="false" aria-label="밤 정원 보사노바 재즈와 사라락 미풍 소리 켜고 끄기" title="멀리서 은은하게 들려오는 보사노바 재즈 + 사라락 밤 정원 미풍">
-    <span class="amb-ico" aria-hidden="true">🎷</span><span class="amb-label">보사노바 밤바람</span><span class="amb-note" aria-hidden="true">♪</span>
-  </button>
+  <div class="amb-dock" id="ambDock" role="group" aria-label="밤의 정원 소리 조절">
+    <button type="button" class="amb-btn" id="windBtn" aria-pressed="false" aria-label="나뭇잎 바람 소리 켜고 끄기" title="나뭇잎이 살랑 스치는 밤 정원 바람">
+      <span class="amb-ico" aria-hidden="true">🍃</span><span class="amb-label">바람</span><span class="amb-note" aria-hidden="true">♪</span>
+    </button>
+    <button type="button" class="amb-btn" id="jazzBtn" aria-pressed="false" aria-label="보사노바 재즈 소리 켜고 끄기" title="멀리서 은은하게 들려오는 보사노바 재즈">
+      <span class="amb-ico" aria-hidden="true">🎷</span><span class="amb-label">재즈</span><span class="amb-note" aria-hidden="true">♪</span>
+    </button>
+    <button type="button" class="amb-btn amb-mix-btn" id="mixBtn" aria-expanded="false" aria-controls="mixPanel" aria-label="바람·재즈 볼륨 조절 열기" title="바람·재즈 볼륨 조절">
+      <span class="amb-ico" aria-hidden="true">🎚️</span><span class="amb-label">볼륨</span>
+    </button>
+    <div class="mix-panel" id="mixPanel" role="group" aria-label="바람·재즈 볼륨" hidden>
+      <div class="mix-title"><span aria-hidden="true">🎧</span> 소리 볼륨 조절</div>
+      <div class="mix-row">
+        <span class="mix-name"><span aria-hidden="true">🍃</span> 바람</span>
+        <input type="range" id="windVol" min="0" max="100" step="1" value="55" aria-label="바람 볼륨">
+        <output class="mix-val" id="windVolOut" for="windVol">55%</output>
+      </div>
+      <div class="mix-row">
+        <span class="mix-name"><span aria-hidden="true">🎷</span> 재즈</span>
+        <input type="range" id="jazzVol" min="0" max="100" step="1" value="30" aria-label="재즈 볼륨">
+        <output class="mix-val" id="jazzVolOut" for="jazzVol">30%</output>
+      </div>
+    </div>
+  </div>
   <audio id="ambAudio" src="assets/bossa.mp3" loop preload="auto" hidden></audio>
 </header>
 
@@ -722,7 +884,7 @@ footer .g{color:#ffd97a;}
   <button type="button" class="chip" role="tab" data-filter="photo" aria-selected="false">📸 포토존 <span class="n">4</span></button>
   <button type="button" class="chip" role="tab" data-filter="cook" aria-selected="false">👩‍🍳 꼬마 요리사 <span class="n">4</span></button>
   <button type="button" class="chip" role="tab" data-filter="game" aria-selected="false">🎮 교실 대결 <span class="n">6</span></button>
-  <button type="button" class="chip" role="tab" data-filter="playhouse" aria-selected="false">🏠 혼자 놀기 <span class="n">1</span></button>
+  <button type="button" class="chip" role="tab" data-filter="playhouse" aria-selected="false">🏠 함께 놀기 <span class="n">1</span></button>
 </nav>
 
 <main class="zones">
@@ -890,49 +1052,136 @@ footer .g{color:#ffd97a;}
     </div>
   </section>
 
-  <!-- 4구역 · 🏠 혼자 놀기 · 루시의 플레이하우스 (수채화 뉴저지 초록 지붕 집 포스터 — 준비 중) -->
+  <!-- 4구역 · 🏠 루시의 플레이하우스에서 함께 놀아요 (수채화 뉴저지 초록 지붕 집 포스터) -->
   <section class="zone" data-zone="playhouse" aria-labelledby="zh-playhouse">
     <div class="zone-head">
       <span class="ico" aria-hidden="true">🏠</span>
-      <h2 id="zh-playhouse">혼자 놀기 · 루시의 플레이하우스</h2>
+      <h2 id="zh-playhouse">루시의 플레이하우스에서 함께 놀아요</h2>
       <span class="count open">OPEN</span>
       <span class="suitrow" aria-hidden="true"><i>♣</i><i>♠</i><i>♥</i><i>♦</i></span>
     </div>
     <a class="house-btn" id="houseBtn" href="https://lucyssam2000.github.io/lucy-playhouse/" target="_blank" rel="noopener" aria-label="루시의 플레이하우스 열기 — 새 탭에서 지금 바로 놀러 가요!">
       <span class="house-art">
         <img src="assets/house-nj.webp" alt="초록 지붕 3층 하얀 수채화 집 — 큰 봄 가로수 아래 노란 올드 비틀 자동차가 주차된 뉴저지의 봄날 풍경" width="1344" height="756" decoding="async">
+        <span class="house-weather" aria-hidden="true"></span>
+        <span class="house-life" aria-hidden="true">
+          <span class="win-glow" style="--x:40.5%;--y:27.5%;--w:4.2%;--h:7.2%;--d:-0.0s"></span>
+          <span class="win-glow" style="--x:26.6%;--y:43.9%;--w:4.7%;--h:8.4%;--d:-0.7s"></span>
+          <span class="win-glow" style="--x:39.5%;--y:43.9%;--w:5.1%;--h:8.6%;--d:-1.4s"></span>
+          <span class="win-glow" style="--x:53.3%;--y:42.9%;--w:5.0%;--h:9.5%;--d:-2.1s"></span>
+          <span class="win-glow" style="--x:77.7%;--y:44.7%;--w:3.1%;--h:9.5%;--d:-2.8s"></span>
+          <span class="win-glow" style="--x:73.8%;--y:30.9%;--w:2.1%;--h:9.3%;--d:-3.5s"></span>
+          <span class="win-glow" style="--x:16.1%;--y:61.1%;--w:6.3%;--h:8.2%;--d:-4.2s"></span>
+          <span class="win-glow" style="--x:24.5%;--y:61.3%;--w:1.8%;--h:8.0%;--d:-4.9s"></span>
+          <span class="win-glow" style="--x:53.1%;--y:60.3%;--w:3.2%;--h:8.0%;--d:-0.1s"></span>
+          <span class="win-glow" style="--x:77.7%;--y:62.9%;--w:2.6%;--h:10.2%;--d:-0.8s"></span>
+          <span class="house-star" style="--x:5.5%;--y:4.5%;--s:1.0%;--t:2.4s;--d:-0.0s"></span>
+          <span class="house-star" style="--x:12%;--y:9.5%;--s:0.7%;--t:2.83s;--d:-0.61s"></span>
+          <span class="house-star" style="--x:19%;--y:4.0%;--s:0.8%;--t:3.26s;--d:-1.22s"></span>
+          <span class="house-star" style="--x:27%;--y:11%;--s:0.6%;--t:3.69s;--d:-1.83s"></span>
+          <span class="house-star" style="--x:33%;--y:3.5%;--s:0.9%;--t:4.12s;--d:-2.44s"></span>
+          <span class="house-star" style="--x:41%;--y:8.5%;--s:0.65%;--t:4.55s;--d:-3.05s"></span>
+          <span class="house-star" style="--x:48%;--y:3.8%;--s:0.8%;--t:2.78s;--d:-0.16s"></span>
+          <span class="house-star" style="--x:55%;--y:10.5%;--s:0.6%;--t:3.21s;--d:-0.77s"></span>
+          <span class="house-star" style="--x:61.5%;--y:4.5%;--s:1.0%;--t:3.64s;--d:-1.38s"></span>
+          <span class="house-star" style="--x:66%;--y:14%;--s:0.7%;--t:4.07s;--d:-1.99s"></span>
+          <span class="house-star" style="--x:8%;--y:15.5%;--s:0.65%;--t:4.5s;--d:-2.6s"></span>
+          <span class="house-star" style="--x:37%;--y:16.5%;--s:0.55%;--t:2.73s;--d:-3.21s"></span>
+        </span>
+        <svg class="tree-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="tlBlur" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="0.42"/></filter></defs>
+      <g filter="url(#tlBlur)">
+      <g class="leaf-cluster" style="--sd:6.4s;--sdel:-0.4s"><ellipse cx="89" cy="16" rx="8.74" ry="4.37" fill="#9ccf63" opacity=".20"/><ellipse cx="89.92" cy="14.55" rx="1.72" ry="1.21" fill="#7fae4f" opacity="0.74" transform="rotate(20.71 89.92 14.55)"/><ellipse cx="91.56" cy="16" rx="2" ry="1.13" fill="#c2df86" opacity="0.43" transform="rotate(0.44 91.56 16)"/><ellipse cx="91.12" cy="15.71" rx="2.23" ry="1.05" fill="#8fc257" opacity="0.53" transform="rotate(150.42 91.12 15.71)"/><ellipse cx="92.16" cy="17.43" rx="1.73" ry="1.03" fill="#a6d268" opacity="0.45" transform="rotate(40.61 92.16 17.43)"/><ellipse cx="90.33" cy="18.05" rx="1.89" ry="1.15" fill="#8fc257" opacity="0.67" transform="rotate(13.73 90.33 18.05)"/><ellipse cx="90.04" cy="15.28" rx="1.92" ry="0.84" fill="#b3d775" opacity="0.75" transform="rotate(140.68 90.04 15.28)"/><ellipse cx="88.36" cy="18.32" rx="2.33" ry="1.29" fill="#b3d775" opacity="0.44" transform="rotate(63.25 88.36 18.32)"/><ellipse cx="92.63" cy="13.26" rx="2.18" ry="1.27" fill="#8fc257" opacity="0.61" transform="rotate(95.57 92.63 13.26)"/><ellipse cx="87.35" cy="16.58" rx="2.22" ry="0.81" fill="#a6d268" opacity="0.59" transform="rotate(177.27 87.35 16.58)"/></g>
+      <g class="leaf-cluster" style="--sd:7.2s;--sdel:-2.1s"><ellipse cx="94.5" cy="26.5" rx="5.41" ry="7.49" fill="#9ccf63" opacity=".20"/><ellipse cx="95.23" cy="23.62" rx="2.13" ry="1.03" fill="#b3d775" opacity="0.48" transform="rotate(92.23 95.23 23.62)"/><ellipse cx="95.58" cy="30.21" rx="1.99" ry="1.19" fill="#b3d775" opacity="0.64" transform="rotate(12.39 95.58 30.21)"/><ellipse cx="95.33" cy="31.08" rx="1.6" ry="0.88" fill="#7fae4f" opacity="0.6" transform="rotate(163.15 95.33 31.08)"/><ellipse cx="93.32" cy="29.56" rx="2.26" ry="0.86" fill="#b3d775" opacity="0.76" transform="rotate(125.24 93.32 29.56)"/><ellipse cx="97.48" cy="28.83" rx="2.49" ry="0.9" fill="#8fc257" opacity="0.48" transform="rotate(18.48 97.48 28.83)"/><ellipse cx="96.05" cy="30.38" rx="1.54" ry="1.09" fill="#a6d268" opacity="0.69" transform="rotate(41.13 96.05 30.38)"/><ellipse cx="91.41" cy="28.29" rx="2.07" ry="1.35" fill="#c2df86" opacity="0.52" transform="rotate(148.64 91.41 28.29)"/><ellipse cx="97.02" cy="24.67" rx="2.4" ry="0.84" fill="#8fc257" opacity="0.62" transform="rotate(127.18 97.02 24.67)"/></g>
+      <g class="leaf-cluster" style="--sd:6.8s;--sdel:-3.6s"><ellipse cx="85.8" cy="29.8" rx="4.16" ry="4.06" fill="#9ccf63" opacity=".20"/><ellipse cx="85.99" cy="29.12" rx="1.68" ry="0.95" fill="#7fae4f" opacity="0.61" transform="rotate(151.94 85.99 29.12)"/><ellipse cx="84.78" cy="30.86" rx="2.08" ry="0.88" fill="#c2df86" opacity="0.47" transform="rotate(41.88 84.78 30.86)"/><ellipse cx="86.23" cy="31.68" rx="1.79" ry="1.25" fill="#c2df86" opacity="0.45" transform="rotate(75.95 86.23 31.68)"/><ellipse cx="84.68" cy="30.61" rx="1.82" ry="1.1" fill="#a6d268" opacity="0.59" transform="rotate(139.69 84.68 30.61)"/><ellipse cx="86.73" cy="30.75" rx="2.22" ry="1.02" fill="#c2df86" opacity="0.43" transform="rotate(68.2 86.73 30.75)"/><ellipse cx="88.29" cy="27.87" rx="1.7" ry="0.81" fill="#b3d775" opacity="0.6" transform="rotate(111.43 88.29 27.87)"/></g>
+      <g class="leaf-cluster" style="--sd:7.8s;--sdel:-1.2s"><ellipse cx="93.5" cy="45" rx="6.45" ry="7.49" fill="#9ccf63" opacity=".20"/><ellipse cx="89.18" cy="43.3" rx="1.76" ry="1.26" fill="#b3d775" opacity="0.47" transform="rotate(46.43 89.18 43.3)"/><ellipse cx="94.91" cy="43.34" rx="2.07" ry="1.24" fill="#7fae4f" opacity="0.52" transform="rotate(53.52 94.91 43.34)"/><ellipse cx="96.09" cy="44.51" rx="2.18" ry="1.09" fill="#b3d775" opacity="0.56" transform="rotate(158.14 96.09 44.51)"/><ellipse cx="90.46" cy="44.36" rx="2.34" ry="1.29" fill="#7fae4f" opacity="0.52" transform="rotate(115.94 90.46 44.36)"/><ellipse cx="97.19" cy="44.96" rx="2.2" ry="0.92" fill="#7fae4f" opacity="0.67" transform="rotate(17.12 97.19 44.96)"/><ellipse cx="91.98" cy="40.07" rx="2.16" ry="1.09" fill="#c2df86" opacity="0.69" transform="rotate(56.94 91.98 40.07)"/><ellipse cx="94.08" cy="49.71" rx="1.97" ry="0.88" fill="#a6d268" opacity="0.76" transform="rotate(57.33 94.08 49.71)"/><ellipse cx="90.14" cy="46.68" rx="1.79" ry="1.28" fill="#c2df86" opacity="0.42" transform="rotate(137.26 90.14 46.68)"/></g>
+      <g class="leaf-cluster" style="--sd:6.2s;--sdel:-4.4s"><ellipse cx="89.5" cy="20" rx="4.47" ry="4.16" fill="#9ccf63" opacity=".20"/><ellipse cx="88.69" cy="18.42" rx="1.65" ry="0.94" fill="#b3d775" opacity="0.51" transform="rotate(22.16 88.69 18.42)"/><ellipse cx="90.38" cy="19.4" rx="2.3" ry="1.33" fill="#c2df86" opacity="0.73" transform="rotate(30.65 90.38 19.4)"/><ellipse cx="88.55" cy="21.13" rx="2.3" ry="1.12" fill="#b3d775" opacity="0.71" transform="rotate(135.55 88.55 21.13)"/><ellipse cx="88.76" cy="21.4" rx="2.44" ry="1.14" fill="#c2df86" opacity="0.53" transform="rotate(50.97 88.76 21.4)"/><ellipse cx="91.5" cy="21.5" rx="1.98" ry="0.87" fill="#7fae4f" opacity="0.51" transform="rotate(118.84 91.5 21.5)"/><ellipse cx="87.75" cy="19.04" rx="2.22" ry="1.13" fill="#a6d268" opacity="0.71" transform="rotate(21.84 87.75 19.04)"/></g>
+      <g class="leaf-cluster" style="--sd:7.4s;--sdel:-2.8s"><ellipse cx="96.2" cy="57" rx="3.54" ry="4.58" fill="#9ccf63" opacity=".20"/><ellipse cx="96.59" cy="59.01" rx="1.83" ry="1.34" fill="#7fae4f" opacity="0.49" transform="rotate(5.13 96.59 59.01)"/><ellipse cx="95.7" cy="57.58" rx="1.52" ry="1.12" fill="#b3d775" opacity="0.6" transform="rotate(126.85 95.7 57.58)"/><ellipse cx="93.99" cy="59.17" rx="2.41" ry="0.97" fill="#7fae4f" opacity="0.68" transform="rotate(64.16 93.99 59.17)"/><ellipse cx="94.62" cy="59.85" rx="2.05" ry="1.28" fill="#a6d268" opacity="0.65" transform="rotate(75.99 94.62 59.85)"/><ellipse cx="97.23" cy="60.04" rx="2.22" ry="0.95" fill="#c2df86" opacity="0.45" transform="rotate(161.7 97.23 60.04)"/></g>
+      <g class="leaf-cluster" style="--sd:6.6s;--sdel:-5.1s"><ellipse cx="74.6" cy="14.4" rx="3.85" ry="3.43" fill="#9ccf63" opacity=".20"/><ellipse cx="73.76" cy="14.92" rx="1.54" ry="0.86" fill="#c2df86" opacity="0.65" transform="rotate(136.78 73.76 14.92)"/><ellipse cx="72.45" cy="14.02" rx="1.47" ry="1.03" fill="#b3d775" opacity="0.61" transform="rotate(35.9 72.45 14.02)"/><ellipse cx="75.23" cy="12.34" rx="2.06" ry="1.14" fill="#7fae4f" opacity="0.63" transform="rotate(38.27 75.23 12.34)"/><ellipse cx="75.39" cy="13.43" rx="2.16" ry="0.99" fill="#7fae4f" opacity="0.52" transform="rotate(139.41 75.39 13.43)"/><ellipse cx="76.39" cy="14.84" rx="1.74" ry="0.91" fill="#a6d268" opacity="0.57" transform="rotate(167.96 76.39 14.84)"/><ellipse cx="76.19" cy="13.37" rx="2.18" ry="0.91" fill="#8fc257" opacity="0.66" transform="rotate(38.85 76.19 13.37)"/></g>
+      </g>
+      <g class="tl-drift-layer">
+        <g class="tl-drift" style="--dx:-34;--dy:56;--r:300;--sway:6;--t:12.5s;--d:-2s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#a6d268" transform="translate(86 12) rotate(20) scale(0.62)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(86 12) rotate(20) scale(0.62)"/></g>
+        <g class="tl-drift" style="--dx:-42;--dy:60;--r:340;--sway:8;--t:14.5s;--d:-6s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#8fc257" transform="translate(94 18) rotate(75) scale(0.7)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(94 18) rotate(75) scale(0.7)"/></g>
+        <g class="tl-drift" style="--dx:-26;--dy:48;--r:260;--sway:5;--t:11.0s;--d:-4s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#c2df86" transform="translate(78 9.5) rotate(120) scale(0.52)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(78 9.5) rotate(120) scale(0.52)"/></g>
+        <g class="tl-drift" style="--dx:-38;--dy:52;--r:380;--sway:7;--t:13.0s;--d:-8s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#7fae4f" transform="translate(91 30) rotate(160) scale(0.66)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(91 30) rotate(160) scale(0.66)"/></g>
+        <g class="tl-drift" style="--dx:-44;--dy:58;--r:320;--sway:8;--t:15.0s;--d:-1s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#b3d775" transform="translate(97 22) rotate(40) scale(0.58)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(97 22) rotate(40) scale(0.58)"/></g>
+        <g class="tl-drift" style="--dx:-30;--dy:46;--r:280;--sway:5;--t:10.5s;--d:-5s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#a6d268" transform="translate(84 34) rotate(200) scale(0.54)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(84 34) rotate(200) scale(0.54)"/></g>
+        <g class="tl-drift" style="--dx:-40;--dy:44;--r:340;--sway:7;--t:12.0s;--d:-9s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#8fc257" transform="translate(95 44) rotate(260) scale(0.6)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(95 44) rotate(260) scale(0.6)"/></g>
+        <g class="tl-drift" style="--dx:-36;--dy:62;--r:420;--sway:6;--t:14.0s;--d:-3s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#c2df86" transform="translate(89.5 13) rotate(300) scale(0.74)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(89.5 13) rotate(300) scale(0.74)"/></g>
+        <g class="tl-drift" style="--dx:-22;--dy:42;--r:240;--sway:4;--t:9.8s;--d:-7s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#7fae4f" transform="translate(76.5 15) rotate(335) scale(0.5)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(76.5 15) rotate(335) scale(0.5)"/></g>
+        <g class="tl-drift" style="--dx:-42;--dy:36;--r:300;--sway:6;--t:13.5s;--d:-10s"><path d="M0 0 C1.5 -1.0 3.3 -0.9 4.6 0 C3.3 0.9 1.5 1.0 0 0 Z" fill="#b3d775" transform="translate(98 52) rotate(100) scale(0.56)"/><path d="M0.4 0 L4.1 0" stroke="#6f9a42" stroke-width="0.22" stroke-linecap="round" opacity=".55" transform="translate(98 52) rotate(100) scale(0.56)"/></g>
+      </g>
+        </svg>
         <span class="house-glow" aria-hidden="true">
           <span class="porch-lantern"></span>
-          <span class="porch-dot" style="--x:15.01%;--y:61.11%;--d:-0.2s;--t:2.6s"></span>
-          <span class="porch-dot" style="--x:15.67%;--y:63.23%;--d:-0.9s;--t:3.2s"></span>
-          <span class="porch-dot" style="--x:15.01%;--y:65.34%;--d:-1.6s;--t:2.9s"></span>
-          <span class="porch-dot" style="--x:15.67%;--y:67.46%;--d:-2.3s;--t:3.6s"></span>
-          <span class="porch-dot" style="--x:15.01%;--y:69.58%;--d:-0.5s;--t:2.4s"></span>
-          <span class="porch-dot" style="--x:15.67%;--y:71.69%;--d:-1.3s;--t:3.4s"></span>
-          <span class="porch-dot" style="--x:27.84%;--y:61.11%;--d:-2.0s;--t:3.0s"></span>
-          <span class="porch-dot" style="--x:28.51%;--y:62.96%;--d:-2.8s;--t:2.7s"></span>
-          <span class="porch-dot" style="--x:27.84%;--y:64.81%;--d:-0.7s;--t:3.8s"></span>
-          <span class="porch-dot" style="--x:28.51%;--y:66.67%;--d:-1.9s;--t:3.1s"></span>
-          <span class="porch-dot" style="--x:27.84%;--y:68.52%;--d:-0.1s;--t:2.5s"></span>
-          <span class="porch-dot" style="--x:28.51%;--y:70.37%;--d:-2.5s;--t:3.5s"></span>
-          <span class="porch-dot" style="--x:40.67%;--y:61.11%;--d:-1.1s;--t:2.8s"></span>
-          <span class="porch-dot" style="--x:41.34%;--y:62.96%;--d:-1.7s;--t:3.3s"></span>
-          <span class="porch-dot" style="--x:40.67%;--y:64.81%;--d:-0.4s;--t:3.7s"></span>
-          <span class="porch-dot" style="--x:41.34%;--y:66.67%;--d:-0.2s;--t:2.6s"></span>
-          <span class="porch-dot" style="--x:40.67%;--y:68.52%;--d:-0.9s;--t:3.2s"></span>
-          <span class="porch-dot" style="--x:41.34%;--y:70.37%;--d:-1.6s;--t:2.9s"></span>
-          <span class="porch-dot" style="--x:57.74%;--y:60.32%;--d:-2.3s;--t:3.6s"></span>
-          <span class="porch-dot" style="--x:58.40%;--y:62.96%;--d:-0.5s;--t:2.4s"></span>
-          <span class="porch-dot" style="--x:57.74%;--y:65.61%;--d:-1.3s;--t:3.4s"></span>
-          <span class="porch-dot" style="--x:58.40%;--y:68.25%;--d:-2.0s;--t:3.0s"></span>
-          <span class="porch-dot" style="--x:57.74%;--y:70.90%;--d:-2.8s;--t:2.7s"></span>
-          <span class="porch-dot" style="--x:58.40%;--y:73.28%;--d:-0.7s;--t:3.8s"></span>
-          <span class="porch-dot" style="--x:66.47%;--y:60.85%;--d:-1.9s;--t:3.1s"></span>
-          <span class="porch-dot" style="--x:67.13%;--y:63.23%;--d:-0.1s;--t:2.5s"></span>
-          <span class="porch-dot" style="--x:66.47%;--y:65.61%;--d:-2.5s;--t:3.5s"></span>
-          <span class="porch-dot" style="--x:67.13%;--y:67.99%;--d:-1.1s;--t:2.8s"></span>
-          <span class="porch-dot" style="--x:66.47%;--y:70.37%;--d:-1.7s;--t:3.3s"></span>
-          <span class="porch-dot" style="--x:67.13%;--y:72.49%;--d:-0.4s;--t:3.7s"></span>
+          <svg class="porch-garland" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="pgGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity="1"/><stop offset="26%" stop-color="#ffeaa6" stop-opacity=".9"/><stop offset="58%" stop-color="#ffc866" stop-opacity=".38"/><stop offset="100%" stop-color="#ffb43a" stop-opacity="0"/></radialGradient></defs>
+    <path class="pg-wire" d="M 10.2 58.25 Q 12 58.66 13.8 57.95"/>
+    <path class="pg-wire" d="M 13.8 57.95 Q 20.9 60.42 28 57.9"/>
+    <path class="pg-wire" d="M 28 57.9 Q 34.42 59.8 40.85 57.7"/>
+    <path class="pg-wire" d="M 40.85 57.7 Q 49.42 60.2 58 57.5"/>
+    <path class="pg-wire" d="M 58 57.5 Q 62.25 59.15 66.5 57.2"/>
+    <path class="pg-wire" d="M 66.5 57.2 Q 67.25 57.47 68 56.85"/>
+    <path class="pg-wire" d="M 14.35 61 C 15.25 61.85 14.15 63.3 13.25 64.15 C 12.35 65 13.45 66.45 14.35 67.3 C 15.25 68.15 14.15 69.6 13.25 70.45 C 12.35 71.3 13.45 72.75 14.35 73.6"/>
+    <path class="pg-wire" d="M 28.55 61 C 29.45 61.85 28.35 63.15 27.45 64 C 26.55 64.85 27.65 66.15 28.55 67 C 29.45 67.85 28.35 69.15 27.45 70 C 26.55 70.85 27.65 72.15 28.55 73"/>
+    <path class="pg-wire" d="M 41.4 60.6 C 42.3 61.45 41.2 62.75 40.3 63.6 C 39.4 64.45 40.5 65.75 41.4 66.6 C 42.3 67.45 41.2 68.75 40.3 69.6 C 39.4 70.45 40.5 71.75 41.4 72.6"/>
+    <path class="pg-wire" d="M 58.55 60.2 C 59.45 61.05 58.35 62.55 57.45 63.4 C 56.55 64.25 57.65 65.75 58.55 66.6 C 59.45 67.45 58.35 68.95 57.45 69.8 C 56.55 70.65 57.65 72.15 58.55 73"/>
+    <path class="pg-wire" d="M 67.05 60.2 C 67.95 61.05 66.85 62.4 65.95 63.25 C 65.05 64.1 66.15 65.45 67.05 66.3 C 67.95 67.15 66.85 68.5 65.95 69.35 C 65.05 70.2 66.15 71.55 67.05 72.4"/>
+    <path class="pg-wire" d="M 22.4 73.13 L 27.35 69.83"/>
+    <path class="pg-wire" d="M 36.8 73.23 L 42.25 69.68"/>
+    <g class="pg-bulb" style="--d:-0.0s;--t:2.3s"><circle cx="12" cy="58.73" r="1.7" fill="url(#pgGlow)"/><circle cx="12" cy="58.73" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.37s;--t:3.0s"><circle cx="16.64" cy="59.09" r="1.7" fill="url(#pgGlow)"/><circle cx="16.64" cy="59.09" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.74s;--t:3.7s"><circle cx="19.48" cy="59.48" r="1.7" fill="url(#pgGlow)"/><circle cx="19.48" cy="59.48" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.11s;--t:2.8s"><circle cx="22.32" cy="59.47" r="1.7" fill="url(#pgGlow)"/><circle cx="22.32" cy="59.47" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.48s;--t:3.5s"><circle cx="25.16" cy="59.06" r="1.7" fill="url(#pgGlow)"/><circle cx="25.16" cy="59.06" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.85s;--t:2.6s"><circle cx="30.57" cy="58.85" r="1.7" fill="url(#pgGlow)"/><circle cx="30.57" cy="58.85" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.22s;--t:3.3s"><circle cx="33.14" cy="59.13" r="1.7" fill="url(#pgGlow)"/><circle cx="33.14" cy="59.13" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.59s;--t:2.4s"><circle cx="35.71" cy="59.09" r="1.7" fill="url(#pgGlow)"/><circle cx="35.71" cy="59.09" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.96s;--t:3.1s"><circle cx="38.28" cy="58.73" r="1.7" fill="url(#pgGlow)"/><circle cx="38.28" cy="58.73" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.13s;--t:3.8s"><circle cx="43.71" cy="58.74" r="1.7" fill="url(#pgGlow)"/><circle cx="43.71" cy="58.74" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.5s;--t:2.9s"><circle cx="46.57" cy="59.14" r="1.7" fill="url(#pgGlow)"/><circle cx="46.57" cy="59.14" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.87s;--t:3.6s"><circle cx="49.42" cy="59.25" r="1.7" fill="url(#pgGlow)"/><circle cx="49.42" cy="59.25" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.24s;--t:2.7s"><circle cx="52.28" cy="59.07" r="1.7" fill="url(#pgGlow)"/><circle cx="52.28" cy="59.07" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.61s;--t:3.4s"><circle cx="55.14" cy="58.61" r="1.7" fill="url(#pgGlow)"/><circle cx="55.14" cy="58.61" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.98s;--t:2.5s"><circle cx="60.83" cy="58.55" r="1.7" fill="url(#pgGlow)"/><circle cx="60.83" cy="58.55" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.35s;--t:3.2s"><circle cx="63.67" cy="58.45" r="1.7" fill="url(#pgGlow)"/><circle cx="63.67" cy="58.45" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.72s;--t:3.9s"><circle cx="14.35" cy="61" r="1.7" fill="url(#pgGlow)"/><circle cx="14.35" cy="61" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-3.09s;--t:3.0s"><circle cx="13.25" cy="64.15" r="1.7" fill="url(#pgGlow)"/><circle cx="13.25" cy="64.15" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.26s;--t:3.7s"><circle cx="14.35" cy="67.3" r="1.7" fill="url(#pgGlow)"/><circle cx="14.35" cy="67.3" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.63s;--t:2.8s"><circle cx="13.25" cy="70.45" r="1.7" fill="url(#pgGlow)"/><circle cx="13.25" cy="70.45" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.0s;--t:3.5s"><circle cx="14.35" cy="73.6" r="1.7" fill="url(#pgGlow)"/><circle cx="14.35" cy="73.6" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.37s;--t:2.6s"><circle cx="28.55" cy="61" r="1.7" fill="url(#pgGlow)"/><circle cx="28.55" cy="61" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.74s;--t:3.3s"><circle cx="27.45" cy="64" r="1.7" fill="url(#pgGlow)"/><circle cx="27.45" cy="64" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.11s;--t:2.4s"><circle cx="28.55" cy="67" r="1.7" fill="url(#pgGlow)"/><circle cx="28.55" cy="67" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.48s;--t:3.1s"><circle cx="27.45" cy="70" r="1.7" fill="url(#pgGlow)"/><circle cx="27.45" cy="70" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.85s;--t:3.8s"><circle cx="28.55" cy="73" r="1.7" fill="url(#pgGlow)"/><circle cx="28.55" cy="73" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.02s;--t:2.9s"><circle cx="41.4" cy="60.6" r="1.7" fill="url(#pgGlow)"/><circle cx="41.4" cy="60.6" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.39s;--t:3.6s"><circle cx="40.3" cy="63.6" r="1.7" fill="url(#pgGlow)"/><circle cx="40.3" cy="63.6" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.76s;--t:2.7s"><circle cx="41.4" cy="66.6" r="1.7" fill="url(#pgGlow)"/><circle cx="41.4" cy="66.6" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.13s;--t:3.4s"><circle cx="40.3" cy="69.6" r="1.7" fill="url(#pgGlow)"/><circle cx="40.3" cy="69.6" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.5s;--t:2.5s"><circle cx="41.4" cy="72.6" r="1.7" fill="url(#pgGlow)"/><circle cx="41.4" cy="72.6" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.87s;--t:3.2s"><circle cx="58.55" cy="60.2" r="1.7" fill="url(#pgGlow)"/><circle cx="58.55" cy="60.2" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.24s;--t:3.9s"><circle cx="57.45" cy="63.4" r="1.7" fill="url(#pgGlow)"/><circle cx="57.45" cy="63.4" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.61s;--t:3.0s"><circle cx="58.55" cy="66.6" r="1.7" fill="url(#pgGlow)"/><circle cx="58.55" cy="66.6" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.98s;--t:3.7s"><circle cx="57.45" cy="69.8" r="1.7" fill="url(#pgGlow)"/><circle cx="57.45" cy="69.8" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.15s;--t:2.8s"><circle cx="58.55" cy="73" r="1.7" fill="url(#pgGlow)"/><circle cx="58.55" cy="73" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.52s;--t:3.5s"><circle cx="67.05" cy="60.2" r="1.7" fill="url(#pgGlow)"/><circle cx="67.05" cy="60.2" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.89s;--t:2.6s"><circle cx="65.95" cy="63.25" r="1.7" fill="url(#pgGlow)"/><circle cx="65.95" cy="63.25" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.26s;--t:3.3s"><circle cx="67.05" cy="66.3" r="1.7" fill="url(#pgGlow)"/><circle cx="67.05" cy="66.3" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.63s;--t:2.4s"><circle cx="65.95" cy="69.35" r="1.7" fill="url(#pgGlow)"/><circle cx="65.95" cy="69.35" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.0s;--t:3.1s"><circle cx="67.05" cy="72.4" r="1.7" fill="url(#pgGlow)"/><circle cx="67.05" cy="72.4" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.37s;--t:3.8s"><circle cx="22.89" cy="73.37" r="1.7" fill="url(#pgGlow)"/><circle cx="22.89" cy="73.37" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-2.74s;--t:2.9s"><circle cx="24.18" cy="72.51" r="1.7" fill="url(#pgGlow)"/><circle cx="24.18" cy="72.51" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-3.11s;--t:3.6s"><circle cx="25.47" cy="71.65" r="1.7" fill="url(#pgGlow)"/><circle cx="25.47" cy="71.65" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.28s;--t:2.7s"><circle cx="26.81" cy="70.76" r="1.7" fill="url(#pgGlow)"/><circle cx="26.81" cy="70.76" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-0.65s;--t:3.4s"><circle cx="37.34" cy="73.44" r="1.7" fill="url(#pgGlow)"/><circle cx="37.34" cy="73.44" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.02s;--t:2.5s"><circle cx="38.76" cy="72.52" r="1.7" fill="url(#pgGlow)"/><circle cx="38.76" cy="72.52" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.39s;--t:3.2s"><circle cx="40.18" cy="71.6" r="1.7" fill="url(#pgGlow)"/><circle cx="40.18" cy="71.6" r="0.52" fill="#fff8dc"/></g>
+    <g class="pg-bulb" style="--d:-1.76s;--t:3.9s"><circle cx="41.65" cy="70.64" r="1.7" fill="url(#pgGlow)"/><circle cx="41.65" cy="70.64" r="0.52" fill="#fff8dc"/></g>
+          </svg>
+        </span>
+        <span class="house-theme-btn" id="houseThemeBtn" role="button" tabindex="0" aria-label="배경 테마: 자동 (밤) — 누르면 낮" title="배경 테마: 자동 (밤) · 누르면 자동 → 낮 → 노을 → 밤">
+          <span class="ht-ico" id="houseThemeIco" aria-hidden="true">🌙</span><span class="ht-txt" id="houseThemeTxt" aria-hidden="true">자동</span>
         </span>
         <span class="house-ribbon" aria-hidden="true">OPEN NOW</span>
       </span>
@@ -949,7 +1198,7 @@ footer .g{color:#ffd97a;}
           <span class="room-chip"><i>🚗</i>앞마당 비틀</span>
         </span>
         <span class="house-cta" aria-hidden="true">🏠 문 열고 놀러 가기!</span>
-        <span class="house-note" aria-hidden="true">🚗 초록 지붕 3층 하얀 집 · 7개의 방에서 혼자 신나게 놀아요</span>
+        <span class="house-note" aria-hidden="true">🚗 초록 지붕 3층 하얀 집 · 7개의 방에서 함께 신나게 놀아요</span>
       </span>
     </a>
   </section>
@@ -1025,16 +1274,62 @@ footer .g{color:#ffd97a;}
   // 카드 드래그 방지 (전자칠판에서 실수로 끌어가는 것 방지)
   document.addEventListener('dragstart', function(e){ if (e.target && e.target.closest && e.target.closest('.card')) e.preventDefault(); });
 
-  // 🎷 보사노바 밤바람 — 밤의 정원 티파티 저 멀리서 은은하게 들려오는 보사노바 재즈 + 나뭇잎 사라락 바람 (탭하면 켜짐)
-  var ambBtn = document.getElementById('ambBtn');
+  // 🍃 바람 · 🎷 재즈 — 밤의 정원 티파티 저 멀리서 은은하게 들려오는 보사노바 재즈 + 나뭇잎 사라락 바람
+  // 각각 따로 ON/OFF 하고, 🎚️ 볼륨 팝오버에서 소리별 볼륨(0~100%)을 조절한다 (localStorage에 저장)
+  var ambDock = document.getElementById('ambDock');
+  var windBtn = document.getElementById('windBtn');
+  var jazzBtn = document.getElementById('jazzBtn');
+  var mixBtn = document.getElementById('mixBtn');
+  var mixPanel = document.getElementById('mixPanel');
+  var windVolEl = document.getElementById('windVol');
+  var jazzVolEl = document.getElementById('jazzVol');
+  var windVolOut = document.getElementById('windVolOut');
+  var jazzVolOut = document.getElementById('jazzVolOut');
   var ambAudio = document.getElementById('ambAudio');
-  var amb = { ctx:null, wind:null, on:false, fade:null, stopTimer:null };
-  var AMB_VOLUME = 0.13;            // 보사노바 BGM 최종 볼륨 (은은하게 멀리서)
+
+  var AMB_STORE_KEY = 'lucyPlay.amb.v1';
+  var AMB_DEFAULT = { wind: 55, jazz: 30 };
+  var JAZZ_MAX_VOLUME = 0.433;      // 재즈 슬라이더 100%일 때의 audio.volume — 기본 30%면 0.1299 ≈ 기존 0.13
+  var WIND_MAX_GAIN = 1 / 0.55;     // 바람 55% = 기존 나뭇잎 사라락 2겹 톤 그대로(사용자 gain 1.0), 100%면 1.82배
   var AMB_BREEZE_VOLUME = 0.14;     // ① 부드러운 공기 미풍 (bandpass 550Hz Q 0.8) 기준 gain
   var AMB_BREEZE_LFO = 0.05;        //    0.08Hz 느린 LFO ±진폭 (0.09~0.19로 숨쉬듯)
   var AMB_LEAF_VOLUME = 0.08;       // ② 나뭇잎 사라락 스침 (bandpass 1350~1850Hz Q 1.3) 기준 gain
   var AMB_LEAF_LFO_A = 0.022;       //    0.16Hz LFO ±진폭 (gain)
   var AMB_LEAF_LFO_B = 0.016;       //    0.27Hz LFO ±진폭 (gain) — 살짝 불규칙한 잎사귀 떨림
+  var amb = { ctx:null, wind:null, windOn:false, jazzOn:false, fade:null, stopTimer:null, panelOpen:false,
+              windVol: AMB_DEFAULT.wind, jazzVol: AMB_DEFAULT.jazz };
+
+  function ambClampPct(v, dflt){ v = Math.round(Number(v)); if (!isFinite(v)) return dflt; return Math.max(0, Math.min(100, v)); }
+  function ambLoadVolumes(){
+    try {
+      var raw = localStorage.getItem(AMB_STORE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object'){
+        amb.windVol = ambClampPct(o.wind, AMB_DEFAULT.wind);
+        amb.jazzVol = ambClampPct(o.jazz, AMB_DEFAULT.jazz);
+      }
+    } catch(e){}
+  }
+  function ambSaveVolumes(){
+    try { localStorage.setItem(AMB_STORE_KEY, JSON.stringify({ wind: amb.windVol, jazz: amb.jazzVol })); } catch(e){}
+  }
+  function ambJazzTarget(){ return amb.jazzVol / 100 * JAZZ_MAX_VOLUME; }
+  function ambWindTarget(){ return amb.windVol / 100 * WIND_MAX_GAIN; }
+  function ambRenderVolUI(){
+    if (windVolEl){ windVolEl.value = amb.windVol; windVolEl.style.setProperty('--fill', amb.windVol + '%'); windVolEl.setAttribute('aria-valuetext', amb.windVol + '%'); }
+    if (jazzVolEl){ jazzVolEl.value = amb.jazzVol; jazzVolEl.style.setProperty('--fill', amb.jazzVol + '%'); jazzVolEl.setAttribute('aria-valuetext', amb.jazzVol + '%'); }
+    if (windVolOut) windVolOut.textContent = amb.windVol + '%';
+    if (jazzVolOut) jazzVolOut.textContent = amb.jazzVol + '%';
+    if (windBtn){
+      windBtn.title = '나뭇잎이 살랑 스치는 밤 정원 바람 (볼륨 ' + amb.windVol + '%)';
+      windBtn.setAttribute('aria-label', '나뭇잎 바람 소리 켜고 끄기 (볼륨 ' + amb.windVol + '%)');
+    }
+    if (jazzBtn){
+      jazzBtn.title = '멀리서 은은하게 들려오는 보사노바 재즈 (볼륨 ' + amb.jazzVol + '%)';
+      jazzBtn.setAttribute('aria-label', '보사노바 재즈 소리 켜고 끄기 (볼륨 ' + amb.jazzVol + '%)');
+    }
+  }
   function ambNow(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
   function ambFadeAudio(from, to, ms, done){
     if (!ambAudio){ if (done) done(); return; }
@@ -1050,103 +1345,231 @@ footer .g{color:#ffd97a;}
       }
     }, 40);
   }
-  function ambStart(){
+  function ambEnsureWind(){
+    if (amb.ctx && amb.wind) return true;
     var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC && !ambAudio) return false;
+    if (!AC) return false;
     try {
-      if (!amb.ctx && AC){
-        var ctx = new AC();
-        amb.ctx = ctx;
-        var len = Math.floor(ctx.sampleRate * 4);
-        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        var data = buf.getChannelData(0), b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
-        for (var i=0;i<len;i++){
-          var w = Math.random()*2-1;
-          b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759; b2 = 0.96900*b2 + w*0.1538520;
-          b3 = 0.86650*b3 + w*0.3104856; b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
-          data[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.115; b6 = w*0.115926;
-        }
-        var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-        // ① 부드러운 공기 미풍 — bandpass 550Hz (Q 0.8) + 0.08Hz 느린 LFO → gain 0.14
-        var breeze = ctx.createBiquadFilter(); breeze.type='bandpass'; breeze.frequency.value=550; breeze.Q.value=0.8;
-        var breezeGain = ctx.createGain(); breezeGain.gain.value = AMB_BREEZE_VOLUME;
-        var breezeLfo = ctx.createOscillator(); breezeLfo.type='sine'; breezeLfo.frequency.value=0.08;
-        var breezeLfoG = ctx.createGain(); breezeLfoG.gain.value = AMB_BREEZE_LFO;
-        breezeLfo.connect(breezeLfoG); breezeLfoG.connect(breezeGain.gain);
-        // ② 나뭇잎 사라락 스침 — bandpass 1350~1850Hz (Q 1.3) + 불규칙한 느린 LFO(0.16Hz·0.27Hz) → gain 0.08
-        var leaf = ctx.createBiquadFilter(); leaf.type='bandpass'; leaf.frequency.value=1600; leaf.Q.value=1.3;
-        var leafGain = ctx.createGain(); leafGain.gain.value = AMB_LEAF_VOLUME;
-        var leafLfoA = ctx.createOscillator(); leafLfoA.type='sine'; leafLfoA.frequency.value=0.16;
-        var leafLfoAFreq = ctx.createGain(); leafLfoAFreq.gain.value = 150;   // 필터 주파수 ±150Hz
-        var leafLfoAGain = ctx.createGain(); leafLfoAGain.gain.value = AMB_LEAF_LFO_A;
-        leafLfoA.connect(leafLfoAFreq); leafLfoAFreq.connect(leaf.frequency);
-        leafLfoA.connect(leafLfoAGain); leafLfoAGain.connect(leafGain.gain);
-        var leafLfoB = ctx.createOscillator(); leafLfoB.type='sine'; leafLfoB.frequency.value=0.27;
-        var leafLfoBFreq = ctx.createGain(); leafLfoBFreq.gain.value = 100;   // 필터 주파수 ±100Hz (합산 1350~1850Hz)
-        var leafLfoBGain = ctx.createGain(); leafLfoBGain.gain.value = AMB_LEAF_LFO_B;
-        leafLfoB.connect(leafLfoBFreq); leafLfoBFreq.connect(leaf.frequency);
-        leafLfoB.connect(leafLfoBGain); leafLfoBGain.connect(leafGain.gain);
-        // 마스터 페이드 — LFO가 0 주변에서 새지 않도록 바람 전체를 페이드 인/아웃
-        var windMaster = ctx.createGain(); windMaster.gain.value = 0;
-        src.connect(breeze); breeze.connect(breezeGain); breezeGain.connect(windMaster);
-        src.connect(leaf); leaf.connect(leafGain); leafGain.connect(windMaster);
-        windMaster.connect(ctx.destination);
-        src.start(); breezeLfo.start(); leafLfoA.start(); leafLfoB.start();
-        amb.wind = { master: windMaster, breeze: breeze, breezeGain: breezeGain, leaf: leaf, leafGain: leafGain };
+      var ctx = new AC();
+      amb.ctx = ctx;
+      var len = Math.floor(ctx.sampleRate * 4);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0), b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+      for (var i=0;i<len;i++){
+        var w = Math.random()*2-1;
+        b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759; b2 = 0.96900*b2 + w*0.1538520;
+        b3 = 0.86650*b3 + w*0.3104856; b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+        data[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.115; b6 = w*0.115926;
       }
-      if (amb.ctx && amb.ctx.state === 'suspended') amb.ctx.resume();
-      if (amb.wind){
-        var now = amb.ctx.currentTime;
-        amb.wind.master.gain.cancelScheduledValues(now);
-        amb.wind.master.gain.setTargetAtTime(1, now, 1.5);
-      }
-      if (ambAudio){
-        clearTimeout(amb.stopTimer);
-        ambAudio.loop = true;
-        var p = ambAudio.play();
-        if (p && p.catch) p.catch(function(){});
-        ambFadeAudio(0, AMB_VOLUME, 2200);
-      }
-      amb.on = true;
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      // ① 부드러운 공기 미풍 — bandpass 550Hz (Q 0.8) + 0.08Hz 느린 LFO → gain 0.14
+      var breeze = ctx.createBiquadFilter(); breeze.type='bandpass'; breeze.frequency.value=550; breeze.Q.value=0.8;
+      var breezeGain = ctx.createGain(); breezeGain.gain.value = AMB_BREEZE_VOLUME;
+      var breezeLfo = ctx.createOscillator(); breezeLfo.type='sine'; breezeLfo.frequency.value=0.08;
+      var breezeLfoG = ctx.createGain(); breezeLfoG.gain.value = AMB_BREEZE_LFO;
+      breezeLfo.connect(breezeLfoG); breezeLfoG.connect(breezeGain.gain);
+      // ② 나뭇잎 사라락 스침 — bandpass 1350~1850Hz (Q 1.3) + 불규칙한 느린 LFO(0.16Hz·0.27Hz) → gain 0.08
+      var leaf = ctx.createBiquadFilter(); leaf.type='bandpass'; leaf.frequency.value=1600; leaf.Q.value=1.3;
+      var leafGain = ctx.createGain(); leafGain.gain.value = AMB_LEAF_VOLUME;
+      var leafLfoA = ctx.createOscillator(); leafLfoA.type='sine'; leafLfoA.frequency.value=0.16;
+      var leafLfoAFreq = ctx.createGain(); leafLfoAFreq.gain.value = 150;   // 필터 주파수 ±150Hz
+      var leafLfoAGain = ctx.createGain(); leafLfoAGain.gain.value = AMB_LEAF_LFO_A;
+      leafLfoA.connect(leafLfoAFreq); leafLfoAFreq.connect(leaf.frequency);
+      leafLfoA.connect(leafLfoAGain); leafLfoAGain.connect(leafGain.gain);
+      var leafLfoB = ctx.createOscillator(); leafLfoB.type='sine'; leafLfoB.frequency.value=0.27;
+      var leafLfoBFreq = ctx.createGain(); leafLfoBFreq.gain.value = 100;   // 필터 주파수 ±100Hz (합산 1350~1850Hz)
+      var leafLfoBGain = ctx.createGain(); leafLfoBGain.gain.value = AMB_LEAF_LFO_B;
+      leafLfoB.connect(leafLfoBFreq); leafLfoBFreq.connect(leaf.frequency);
+      leafLfoB.connect(leafLfoBGain); leafLfoBGain.connect(leafGain.gain);
+      // 마스터 페이드(ON/OFF) → 사용자 볼륨(슬라이더) → 출력
+      var windMaster = ctx.createGain(); windMaster.gain.value = 0;
+      var windUser = ctx.createGain(); windUser.gain.value = ambWindTarget();
+      src.connect(breeze); breeze.connect(breezeGain); breezeGain.connect(windMaster);
+      src.connect(leaf); leaf.connect(leafGain); leafGain.connect(windMaster);
+      windMaster.connect(windUser); windUser.connect(ctx.destination);
+      src.start(); breezeLfo.start(); leafLfoA.start(); leafLfoB.start();
+      amb.wind = { master: windMaster, user: windUser, breeze: breeze, breezeGain: breezeGain, leaf: leaf, leafGain: leafGain };
       return true;
-    } catch(e){ amb.on = false; return false; }
+    } catch(e){ amb.wind = null; return false; }
   }
-  function ambStop(){
-    amb.on = false;
+  function ambWindStart(){
+    if (!ambEnsureWind()) return false;
+    try {
+      if (amb.ctx.state === 'suspended') amb.ctx.resume();
+      var now = amb.ctx.currentTime;
+      amb.wind.user.gain.cancelScheduledValues(now);
+      amb.wind.user.gain.setTargetAtTime(ambWindTarget(), now, 0.05);
+      amb.wind.master.gain.cancelScheduledValues(now);
+      amb.wind.master.gain.setTargetAtTime(1, now, 1.5);
+      amb.windOn = true;
+      return true;
+    } catch(e){ amb.windOn = false; return false; }
+  }
+  function ambWindStop(){
+    amb.windOn = false;
     if (amb.ctx && amb.wind){
       var now = amb.ctx.currentTime;
       amb.wind.master.gain.cancelScheduledValues(now);
       amb.wind.master.gain.setTargetAtTime(0, now, 0.8);
     }
-    if (ambAudio){
-      ambFadeAudio(ambAudio.volume, 0, 900, function(){
-        clearTimeout(amb.stopTimer);
-        amb.stopTimer = setTimeout(function(){
-          if (!amb.on && ambAudio){ ambAudio.pause(); try { ambAudio.currentTime = 0; } catch(e){} }
-        }, 80);
-      });
-    }
   }
-  if (ambBtn){
-    ambBtn.addEventListener('click', function(){
-      if (amb.on){ ambStop(); ambBtn.setAttribute('aria-pressed','false'); }
-      else { var ok = ambStart(); ambBtn.setAttribute('aria-pressed', ok ? 'true' : 'false'); }
+  function ambJazzStart(){
+    if (!ambAudio) return false;
+    try {
+      clearTimeout(amb.stopTimer);
+      ambAudio.loop = true;
+      var from = (ambAudio.paused || ambAudio.volume <= 0.001) ? 0 : ambAudio.volume;
+      var p = ambAudio.play();
+      if (p && p.catch) p.catch(function(){});
+      ambFadeAudio(from, ambJazzTarget(), 2200);
+      amb.jazzOn = true;
+      return true;
+    } catch(e){ amb.jazzOn = false; return false; }
+  }
+  function ambJazzStop(){
+    amb.jazzOn = false;
+    if (!ambAudio) return;
+    ambFadeAudio(ambAudio.volume, 0, 900, function(){
+      clearTimeout(amb.stopTimer);
+      amb.stopTimer = setTimeout(function(){
+        if (!amb.jazzOn && ambAudio){ ambAudio.pause(); try { ambAudio.currentTime = 0; } catch(e){} }
+      }, 80);
     });
   }
+  function ambApplyWindVol(snap){
+    if (amb.ctx && amb.wind){
+      var now = amb.ctx.currentTime, g = amb.wind.user.gain;
+      g.cancelScheduledValues(now);
+      if (snap) g.setValueAtTime(ambWindTarget(), now);
+      else g.setTargetAtTime(ambWindTarget(), now, 0.04);
+    }
+  }
+  function ambApplyJazzVol(){
+    if (ambAudio && amb.jazzOn) ambFadeAudio(ambAudio.volume, ambJazzTarget(), 140);
+  }
+  function ambSetPressed(btn, on){ if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if (windBtn) windBtn.addEventListener('click', function(){
+    if (amb.windOn) ambWindStop(); else ambWindStart();
+    ambSetPressed(windBtn, amb.windOn);
+  });
+  if (jazzBtn) jazzBtn.addEventListener('click', function(){
+    if (amb.jazzOn) ambJazzStop(); else ambJazzStart();
+    ambSetPressed(jazzBtn, amb.jazzOn);
+  });
+  function ambOpenPanel(open){
+    if (!mixPanel || !mixBtn) return;
+    amb.panelOpen = !!open;
+    mixPanel.hidden = !open;
+    mixBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mixBtn.setAttribute('aria-label', open ? '바람·재즈 볼륨 조절 닫기' : '바람·재즈 볼륨 조절 열기');
+  }
+  if (mixBtn) mixBtn.addEventListener('click', function(e){ e.stopPropagation(); ambOpenPanel(!amb.panelOpen); });
+  document.addEventListener('click', function(e){
+    if (!amb.panelOpen) return;
+    if (ambDock && e.target && ambDock.contains && ambDock.contains(e.target)) return;
+    ambOpenPanel(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && amb.panelOpen){ ambOpenPanel(false); if (mixBtn) mixBtn.focus(); }
+  });
+  function ambOnVolInput(kind){
+    return function(){
+      var el = kind === 'wind' ? windVolEl : jazzVolEl;
+      if (!el) return;
+      var v = ambClampPct(el.value, kind === 'wind' ? AMB_DEFAULT.wind : AMB_DEFAULT.jazz);
+      if (kind === 'wind'){ amb.windVol = v; ambApplyWindVol(false); }
+      else { amb.jazzVol = v; ambApplyJazzVol(); }
+      ambRenderVolUI();
+      ambSaveVolumes();
+    };
+  }
+  if (windVolEl) windVolEl.addEventListener('input', ambOnVolInput('wind'));
+  if (jazzVolEl) jazzVolEl.addEventListener('input', ambOnVolInput('jazz'));
+  ambLoadVolumes();
+  ambRenderVolUI();
+
   // 검증·디버그용 읽기 전용 스냅샷 (오디오 밸런스 수치 확인)
   window.__lucyAmb = function(){
     var w = amb.wind;
+    var stored = null;
+    try { stored = localStorage.getItem(AMB_STORE_KEY); } catch(e){}
     return {
-      on: amb.on,
+      on: amb.windOn || amb.jazzOn,
+      windOn: amb.windOn,
+      jazzOn: amb.jazzOn,
+      panelOpen: amb.panelOpen,
+      stored: stored,
+      volumes: { wind: amb.windVol, jazz: amb.jazzVol },
       ctxState: amb.ctx ? amb.ctx.state : null,
-      bgm: ambAudio ? { paused: ambAudio.paused, volume: ambAudio.volume, currentTime: ambAudio.currentTime } : null,
+      bgm: ambAudio ? { paused: ambAudio.paused, volume: ambAudio.volume, currentTime: ambAudio.currentTime, src: ambAudio.currentSrc || ambAudio.src } : null,
       wind: w ? {
         master: w.master.gain.value,
+        user: w.user.gain.value,
         breeze: { type: w.breeze.type, freq: w.breeze.frequency.value, Q: w.breeze.Q.value, gain: w.breezeGain.gain.value, lfoHz: 0.08, lfoDepth: AMB_BREEZE_LFO },
         leaf: { type: w.leaf.type, freq: w.leaf.frequency.value, Q: w.leaf.Q.value, gain: w.leafGain.gain.value, sweepHz: [1350, 1850], lfoHz: [0.16, 0.27], lfoDepth: [AMB_LEAF_LFO_A, AMB_LEAF_LFO_B] }
       } : null,
-      targets: { bgm: AMB_VOLUME, breeze: AMB_BREEZE_VOLUME, leaf: AMB_LEAF_VOLUME }
+      targets: { wind: ambWindTarget(), jazz: ambJazzTarget(), windMax: WIND_MAX_GAIN, jazzMax: JAZZ_MAX_VOLUME },
+      defaults: { wind: AMB_DEFAULT.wind, jazz: AMB_DEFAULT.jazz },
+      constants: { breeze: AMB_BREEZE_VOLUME, breezeLfo: AMB_BREEZE_LFO, leaf: AMB_LEAF_VOLUME, leafLfoA: AMB_LEAF_LFO_A, leafLfoB: AMB_LEAF_LFO_B }
     };
+  };
+
+  // 🏡 플레이하우스 낮/노을/밤 자동 테마 — 폰 시간(07~16 낮 · 17~18 노을 · 19~06 밤) + ☀️/🌙 버튼으로 자동→낮→노을→밤 순환
+  var houseBtn = document.getElementById('houseBtn');
+  var houseArt = houseBtn ? houseBtn.querySelector('.house-art') : null;
+  var houseThemeBtn = document.getElementById('houseThemeBtn');
+  var houseThemeIco = document.getElementById('houseThemeIco');
+  var houseThemeTxt = document.getElementById('houseThemeTxt');
+  var HOUSE_THEME_KEY = 'lucyPlay.houseTheme';
+  var HOUSE_THEMES = { day:{ ico:'☀️', label:'낮' }, sunset:{ ico:'🌇', label:'노을' }, night:{ ico:'🌙', label:'밤' } };
+  var HOUSE_CYCLE = ['auto', 'day', 'sunset', 'night'];
+  var houseThemeMode = 'auto';
+  function houseAutoTheme(){
+    var h = new Date().getHours();
+    if (h >= 7 && h < 17) return 'day';
+    if (h >= 17 && h < 19) return 'sunset';
+    return 'night';
+  }
+  function houseLoadTheme(){
+    try {
+      var m = localStorage.getItem(HOUSE_THEME_KEY);
+      if (m && HOUSE_CYCLE.indexOf(m) >= 0) houseThemeMode = m;
+    } catch(e){}
+  }
+  function houseRenderTheme(){
+    if (!houseArt) return;
+    var eff = houseThemeMode === 'auto' ? houseAutoTheme() : houseThemeMode;
+    houseArt.setAttribute('data-theme', eff);
+    houseArt.setAttribute('data-theme-mode', houseThemeMode);
+    var info = HOUSE_THEMES[eff];
+    var modeTxt = houseThemeMode === 'auto' ? '자동 (' + info.label + ')' : info.label;
+    var nextMode = HOUSE_CYCLE[(HOUSE_CYCLE.indexOf(houseThemeMode) + 1) % HOUSE_CYCLE.length];
+    var nextEff = nextMode === 'auto' ? houseAutoTheme() : nextMode;
+    var nextTxt = nextMode === 'auto' ? '자동' : HOUSE_THEMES[nextMode].label;
+    if (houseThemeIco) houseThemeIco.textContent = info.ico;
+    if (houseThemeTxt) houseThemeTxt.textContent = houseThemeMode === 'auto' ? '자동' : info.label;
+    if (houseThemeBtn){
+      var label = '배경 테마: ' + modeTxt + ' — 누르면 ' + nextTxt + '(' + HOUSE_THEMES[nextEff].label + ')';
+      houseThemeBtn.setAttribute('aria-label', label);
+      houseThemeBtn.title = label;
+    }
+  }
+  function houseCycleTheme(){
+    houseThemeMode = HOUSE_CYCLE[(HOUSE_CYCLE.indexOf(houseThemeMode) + 1) % HOUSE_CYCLE.length];
+    try { localStorage.setItem(HOUSE_THEME_KEY, houseThemeMode); } catch(e){}
+    houseRenderTheme();
+  }
+  if (houseThemeBtn && houseArt){
+    houseLoadTheme();
+    houseRenderTheme();
+    houseThemeBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); houseCycleTheme(); });
+    houseThemeBtn.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); houseCycleTheme(); }
+    });
+    setInterval(function(){ if (houseThemeMode === 'auto') houseRenderTheme(); }, 30000);
+  }
+  window.__lucyHouseTheme = function(){
+    return houseArt ? { mode: houseThemeMode, theme: houseArt.getAttribute('data-theme'), ico: houseThemeIco ? houseThemeIco.textContent : null, txt: houseThemeTxt ? houseThemeTxt.textContent : null } : null;
   };
 
   // ?zone=photo|cook|game|playhouse 딥링크 지원
