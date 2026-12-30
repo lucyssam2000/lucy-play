@@ -12,10 +12,10 @@
 ### 1구역 · 📸 포토존 — 사진 찍기 (4)
 | 앱 | 주소 |
 |---|---|
-| 새해 포토카드 | https://lucyssam2000.github.io/lucy-newyears/ |
+| 추억네컷 | https://lucyssam2000.github.io/lucy-photo/ |
 | 추억 영상 만들기 | https://lucyssam2000.github.io/lucy-memory/ |
 | 생일 포토카드 | https://lucyssam2000.github.io/lucy-birthday/ |
-| 추억네컷 | https://lucyssam2000.github.io/lucy-photo/ |
+| 새해 포토카드 | https://lucyssam2000.github.io/lucy-newyears/ |
 
 ### 2구역 · 👩‍🍳 꼬마 요리사 시리즈 (4)
 | 앱 | 주소 |
