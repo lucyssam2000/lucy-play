@@ -1488,6 +1488,91 @@ footer .g{color:#ffd97a;}
   ambLoadVolumes();
   ambRenderVolUI();
 
+  // 🖱️ 첫 터치 자동 재생 — 페이지에 처음 닿는 순간(pointerdown / click / keydown) 🍃 바람 + 🎷 재즈가 한 번만 부드럽게 페이드 인
+  //   · 도크의 🍃 바람 · 🎷 재즈 · 🎚️ 볼륨 버튼/슬라이더를 먼저 누르면 그 정상 조작만 실행하고 자동 재생은 해제(중복 토글 방지)
+  //   · 브라우저가 자동 재생을 허용하면 load 직후 바로 시도하고, 거부되면 첫 제스처에서 시작
+  //   · 1회성 — 사용자가 한 번이라도 직접 끈 뒤에는 다시 자동으로 켜지지 않음
+  var autoArmed = true;      // 첫 제스처 자동 재생 대기
+  var autoStarted = false;   // 자동 재생 1회성 잠금
+  var autoLoadCheck = null;  // load 자동 재생 시도의 실제 재생 여부 확인 타이머
+
+  function ambSyncButtons(){
+    ambSetPressed(windBtn, amb.windOn);
+    ambSetPressed(jazzBtn, amb.jazzOn);
+  }
+  function ambWindHardStop(){
+    amb.windOn = false;
+    if (amb.ctx && amb.wind){
+      var now = amb.ctx.currentTime;
+      amb.wind.master.gain.cancelScheduledValues(now);
+      amb.wind.master.gain.setValueAtTime(0, now);
+    }
+  }
+  function ambJazzHardStop(){
+    amb.jazzOn = false;
+    clearInterval(amb.fade); amb.fade = null;
+    clearTimeout(amb.stopTimer);
+    if (ambAudio){
+      try { ambAudio.pause(); ambAudio.currentTime = 0; ambAudio.volume = 0; } catch(e){}
+    }
+  }
+  function ambAutoPlayBoth(){
+    // 꺼져 있는 소리만 켠다 (이미 재생 중인 소리는 그대로)
+    if (!(amb.windOn && amb.ctx && amb.ctx.state === 'running')) ambWindStart();
+    if (!(amb.jazzOn && ambAudio && !ambAudio.paused)) ambJazzStart();
+    ambSyncButtons();
+  }
+  function ambCancelLoadCheck(){
+    if (autoLoadCheck){ clearTimeout(autoLoadCheck); autoLoadCheck = null; }
+  }
+  function ambResolveLoadAttempt(){
+    // load 시도가 실제로 재생됐는지 확인: 성공한 소리는 유지, 막힌 소리는 원상 복구
+    if (!autoLoadCheck) return false;
+    ambCancelLoadCheck();
+    var windOk = !!(amb.ctx && amb.wind && amb.windOn && amb.ctx.state === 'running');
+    var jazzOk = !!(ambAudio && amb.jazzOn && !ambAudio.paused);
+    if (!windOk) ambWindHardStop();
+    if (!jazzOk) ambJazzHardStop();
+    ambSyncButtons();
+    return windOk || jazzOk;
+  }
+  function ambRemoveGestureListeners(){
+    window.removeEventListener('pointerdown', ambOnFirstGesture, true);
+    window.removeEventListener('click', ambOnFirstGesture, true);
+    window.removeEventListener('keydown', ambOnFirstGesture, true);
+  }
+  function ambOnFirstGesture(e){
+    if (!autoArmed) return;
+    var t = e.target;
+    var inDock = !!(t && t.closest && t.closest('#ambDock'));
+    ambResolveLoadAttempt();   // 확인 중이던 load 자동 재생 시도 정리
+    ambRemoveGestureListeners();
+    autoArmed = false;
+    autoStarted = true;
+    // 도크의 🍃 바람 · 🎷 재즈 · 🎚️ 볼륨 버튼/슬라이더는 자기 정상 조작만
+    if (inDock) return;
+    ambAutoPlayBoth();
+  }
+  function ambLoadAutoAttempt(){
+    if (!autoArmed || autoStarted) return;
+    // 브라우저가 허용하는 환경이면 load 직후 바로 시도 — 두 소리를 켜 보고 잠시 뒤 실제 재생 여부로 판정
+    if (!amb.windOn) ambWindStart();
+    if (!amb.jazzOn) ambJazzStart();
+    ambCancelLoadCheck();
+    autoLoadCheck = setTimeout(function(){
+      if (ambResolveLoadAttempt()){
+        autoArmed = false;
+        autoStarted = true;
+        ambRemoveGestureListeners();
+      }
+    }, 500);
+  }
+  window.addEventListener('pointerdown', ambOnFirstGesture, true);
+  window.addEventListener('click', ambOnFirstGesture, true);
+  window.addEventListener('keydown', ambOnFirstGesture, true);
+  if (document.readyState === 'complete') ambLoadAutoAttempt();
+  else window.addEventListener('load', ambLoadAutoAttempt, { once: true });
+
   // 검증·디버그용 읽기 전용 스냅샷 (오디오 밸런스 수치 확인)
   window.__lucyAmb = function(){
     var w = amb.wind;
@@ -1497,6 +1582,7 @@ footer .g{color:#ffd97a;}
       on: amb.windOn || amb.jazzOn,
       windOn: amb.windOn,
       jazzOn: amb.jazzOn,
+      auto: { armed: autoArmed, started: autoStarted, loadPending: !!autoLoadCheck },
       panelOpen: amb.panelOpen,
       stored: stored,
       volumes: { wind: amb.windVol, jazz: amb.jazzVol },
