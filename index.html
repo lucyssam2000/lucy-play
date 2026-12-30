@@ -367,12 +367,12 @@ img{-webkit-user-drag:none;user-drag:none;}
 
 /* ---------- 4구역 · 🏠 혼자 놀기 · 루시의 플레이하우스 (수채화 뉴저지 초록 지붕 집 포스터) ---------- */
 .zone[data-zone="playhouse"] .zone-head h2{font-size:clamp(15px,1.16vw,22px);}
-.zone-head .count.soon{background:linear-gradient(135deg,#fff3b0,#ffd36e);color:#5a3608;letter-spacing:.02em;padding:4px 9px 3px;}
+.zone-head .count.open{background:linear-gradient(135deg,#d8ffe2 0%,#8ce8a4 60%,#f6d365 100%);color:#14532d;letter-spacing:.04em;padding:4px 9px 3px;box-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 14px rgba(140,232,164,.5);}
 .house-btn{
   position:relative;display:flex;flex-direction:column;width:100%;flex:1 1 auto;min-height:0;
   padding:0;border:2.5px solid rgba(255,225,150,.92);border-radius:24px;overflow:hidden;
   background:linear-gradient(180deg,#fffdf4 0%,#fff6e0 55%,#ffefc8 100%);
-  appearance:none;-webkit-appearance:none;font:inherit;color:inherit;cursor:pointer;text-align:center;
+  appearance:none;-webkit-appearance:none;font:inherit;color:inherit;cursor:pointer;text-align:center;text-decoration:none;
   box-shadow:0 0 0 1px #5d3d10, 0 5px 0 rgba(0,0,0,.32), 0 16px 28px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.45);
   transition:transform .2s cubic-bezier(.2,.9,.3,1.35), box-shadow .2s;
   touch-action:manipulation;
@@ -450,6 +450,7 @@ img{-webkit-user-drag:none;user-drag:none;}
 .room-chip:nth-child(3n+1){background:#fff7e2;}
 .room-chip:nth-child(3n+2){background:#fff0f6;border-color:#efc4d8;}
 .room-chip:nth-child(3n){background:#eefaf0;border-color:#bfe5c4;}
+.room-chip:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - clamp(2.5px,.24vw,4.5px));}
 .house-cta{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
   font:400 clamp(14px,1.1vw,20px)/1 var(--jua);color:#3a1d0a;letter-spacing:.01em;
@@ -461,44 +462,6 @@ img{-webkit-user-drag:none;user-drag:none;}
 .house-btn:hover .house-cta{background:#fff8d6;transform:translateY(-2px);}
 .house-note{margin:0;max-width:480px;font:700 clamp(10.5px,.78vw,13px)/1.35 var(--pre);color:#8a6a4a;word-break:keep-all;}
 .zones.single .zone[data-zone="playhouse"] .house-btn{width:min(100%,720px);margin:0 auto;flex:0 0 auto;}
-
-/* playhouse "coming soon" modal */
-.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;}
-.modal[hidden]{display:none;}
-.modal-back{position:absolute;inset:0;background:rgba(8,12,34,.74);backdrop-filter:blur(4px);}
-.modal-card{
-  position:relative;width:min(94vw,620px);max-height:88vh;overflow:auto;border-radius:28px;
-  padding:clamp(16px,2.2vw,28px) clamp(16px,2.2vw,30px) clamp(14px,1.8vw,22px);
-  background:linear-gradient(180deg,#fffdf4 0%,#fff4d8 100%);
-  border:3px solid var(--gold);box-shadow:0 0 0 2px #5d3d10, 0 22px 60px rgba(0,0,0,.6);
-  color:var(--ink);animation:popIn .22s cubic-bezier(.2,.9,.3,1.3);
-}
-@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.96);}to{opacity:1;transform:none;}}
-.modal-card h2{margin:0 34px 4px 0;font:400 clamp(22px,2.2vw,30px)/1.15 var(--jua);color:#7a3a12;}
-.modal-card .lead{margin:0 0 12px;font:700 clamp(12px,.95vw,14.5px)/1.45 var(--pre);color:#6b5680;word-break:keep-all;}
-.modal-rooms{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0;list-style:none;}
-.modal-rooms li{
-  display:inline-flex;align-items:center;gap:5px;font:400 clamp(12.5px,.95vw,15px)/1 var(--jua);color:#4a3626;
-  padding:8px 12px 7px;border-radius:999px;background:#fff;border:1.5px solid #e6c98e;box-shadow:0 2px 0 rgba(120,80,20,.18);
-}
-.modal-rooms li i{font-style:normal;font-size:1.15em;line-height:1;}
-.modal-note{
-  margin:0 0 16px;padding:10px 14px;border-radius:16px;border:2px dashed #e2b24e;background:#fff8e4;
-  font:700 clamp(11.5px,.9vw,13.5px)/1.45 var(--pre);color:#8a5a14;word-break:keep-all;
-}
-.modal-close{
-  display:block;margin:0 auto;appearance:none;cursor:pointer;
-  font:400 clamp(15px,1.3vw,19px)/1 var(--jua);color:#3a1d0a;padding:12px 30px 11px;border-radius:999px;border:2px solid #fff6dc;
-  background:linear-gradient(135deg,#fff0b8 0%,#f6c655 55%,#ff9ccb 100%);box-shadow:0 4px 0 #8a5a14, 0 8px 18px rgba(0,0,0,.25);
-}
-.modal-close:hover{filter:brightness(1.04);transform:translateY(-1px);}
-.modal-close:focus-visible{outline:3px solid #7a3a12;outline-offset:3px;}
-.modal-x{
-  position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:2px solid #a9741f;cursor:pointer;
-  background:radial-gradient(circle at 35% 30%,#fff6d4,#f0c65c 60%,#c98d2c);color:#3a1d0a;font:400 17px/1 var(--jua);
-  box-shadow:0 2px 0 rgba(0,0,0,.35);
-}
-.modal-x:hover{filter:brightness(1.06);}
 
 footer{
   position:relative;z-index:1;max-width:1880px;margin:clamp(7px,.7vw,11px) auto 0;
@@ -581,7 +544,7 @@ footer .g{color:#ffd97a;}
   .zones.single .zone .card .desc{font-size:10px;}
   .zones.single .zone .thumb{height:auto;aspect-ratio:16/10;}
   .zone[data-zone="playhouse"] .zone-head h2{font-size:15px;}
-  .zone-head .count.soon{font-size:10.5px;padding:3px 7px 2px;}
+  .zone-head .count.open{font-size:10.5px;padding:3px 7px 2px;}
   .house-btn{border-radius:18px;border-width:2px;width:100%;max-width:none;}
   .zones.single .zone[data-zone="playhouse"] .house-btn{width:100%;}
   .house-ribbon{right:7px;top:7px;font-size:9.5px;padding:5px 8px 4px;}
@@ -592,10 +555,6 @@ footer .g{color:#ffd97a;}
   .room-chip{font-size:11.5px;padding:6px 8px 5px;}
   .house-cta{font-size:13.5px;padding:10px 16px 9px;gap:4px;}
   .house-note{font-size:10px;}
-  .modal{padding:12px;}
-  .modal-card{border-radius:22px;border-width:2.5px;padding:16px 14px 14px;}
-  .modal-rooms{gap:5px;}
-  .modal-rooms li{font-size:12px;padding:7px 9px 6px;}
   .zone-tip{border-radius:15px;padding:8px 9px;gap:7px;border-width:1.5px;}
   .zone-tip img{width:30px;height:30px;}
   .zone-tip .t1{font-size:11.5px;}
@@ -936,10 +895,10 @@ footer .g{color:#ffd97a;}
     <div class="zone-head">
       <span class="ico" aria-hidden="true">🏠</span>
       <h2 id="zh-playhouse">혼자 놀기 · 루시의 플레이하우스</h2>
-      <span class="count soon">준비 중</span>
+      <span class="count open">OPEN</span>
       <span class="suitrow" aria-hidden="true"><i>♣</i><i>♠</i><i>♥</i><i>♦</i></span>
     </div>
-    <button type="button" class="house-btn" id="houseBtn" aria-haspopup="dialog" aria-controls="houseModal" aria-label="루시의 플레이하우스 미리보기 — 초록 지붕 수채화 집. 곧 봄 햇살에 문이 열려요! 눌러서 준비 중인 방들을 미리 보세요">
+    <a class="house-btn" id="houseBtn" href="https://lucyssam2000.github.io/lucy-playhouse/" target="_blank" rel="noopener" aria-label="루시의 플레이하우스 열기 — 새 탭에서 지금 바로 놀러 가요!">
       <span class="house-art">
         <img src="assets/house-nj.webp" alt="초록 지붕 3층 하얀 수채화 집 — 큰 봄 가로수 아래 노란 올드 비틀 자동차가 주차된 뉴저지의 봄날 풍경" width="1344" height="756" decoding="async">
         <span class="house-glow" aria-hidden="true">
@@ -975,27 +934,24 @@ footer .g{color:#ffd97a;}
           <span class="porch-dot" style="--x:66.47%;--y:70.37%;--d:-1.7s;--t:3.3s"></span>
           <span class="porch-dot" style="--x:67.13%;--y:72.49%;--d:-0.4s;--t:3.7s"></span>
         </span>
-        <span class="house-ribbon" aria-hidden="true">COMING SOON</span>
+        <span class="house-ribbon" aria-hidden="true">OPEN NOW</span>
       </span>
       <span class="house-page">
         <span class="house-title" aria-hidden="true">🏡 루시의 플레이하우스</span>
-        <span class="house-sub" aria-hidden="true">🌷 4~5월 봄 햇살에 문이 열려요!</span>
+        <span class="house-sub" aria-hidden="true">🎉 지금 문이 활짝 열렸어요!</span>
         <span class="house-chips" aria-hidden="true">
           <span class="room-chip"><i>👗</i>드레스방</span>
           <span class="room-chip"><i>🫧</i>슬라임방</span>
           <span class="room-chip"><i>⌨️</i>키캡 클리커방</span>
           <span class="room-chip"><i>🎨</i>미술방</span>
-          <span class="room-chip"><i>🫖</i>티파티방</span>
-          <span class="room-chip"><i>🛏</i>루시방</span>
+          <span class="room-chip"><i>🫖</i>티파티·오르골방</span>
           <span class="room-chip"><i>🌙</i>다락방</span>
           <span class="room-chip"><i>🚗</i>앞마당 비틀</span>
-          <span class="room-chip"><i>🧸</i>장난감방</span>
-          <span class="room-chip"><i>🍽</i>주방·거실</span>
         </span>
-        <span class="house-cta" aria-hidden="true">🏠 문 열고 놀러 가기</span>
-        <span class="house-note" aria-hidden="true">🚗 초록 지붕 3층 하얀 집 · 13개의 방에서 혼자 신나게 놀아요</span>
+        <span class="house-cta" aria-hidden="true">🏠 문 열고 놀러 가기!</span>
+        <span class="house-note" aria-hidden="true">🚗 초록 지붕 3층 하얀 집 · 7개의 방에서 혼자 신나게 놀아요</span>
       </span>
-    </button>
+    </a>
   </section>
 
 </main>
@@ -1006,33 +962,6 @@ footer .g{color:#ffd97a;}
 </div>
 
 <footer><span class="g">✦</span> 루시 플레이 (LUCY PLAY) · 이상한 나라의 교실 놀이방 · 카드 14장 + 🏠 루시의 플레이하우스 <span class="g">✦</span></footer>
-
-<div class="modal" id="houseModal" hidden>
-  <div class="modal-back" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="houseModalTitle" aria-describedby="houseModalLead">
-    <button type="button" class="modal-x" data-close aria-label="닫기">✕</button>
-    <h2 id="houseModalTitle">🏠 곧 문이 열려요!</h2>
-    <p class="lead" id="houseModalLead">수채화 초록 지붕 집 · 루시의 플레이하우스. 4~5월 따뜻한 봄 햇살에 문을 열어요. 준비 중인 방들을 먼저 구경해요!</p>
-    <ul class="modal-rooms">
-      <li><i>👗</i>드레스방</li>
-      <li><i>🫧</i>슬라임방</li>
-      <li><i>⌨️</i>키캡 클리커방</li>
-      <li><i>🎨</i>미술방</li>
-      <li><i>🫖</i>티파티·오르골방</li>
-      <li><i>🛏</i>루시방</li>
-      <li><i>🌙</i>다락방 · 별 보기</li>
-      <li><i>🚗</i>앞마당 · 올드 비틀</li>
-      <li><i>🧸</i>장난감방</li>
-      <li><i>🍽</i>주방·거실</li>
-      <li><i>💄</i>화장방</li>
-      <li><i>👑</i>액세서리방</li>
-      <li><i>🧺</i>지하실 세탁실</li>
-      <li><i>⛺</i>뒤뜰 · 텐트</li>
-    </ul>
-    <p class="modal-note">✨ 혼자서도 신나게 노는 1인 플레이 통합 월드! 문이 열리면 이 집 카드가 진짜 플레이하우스로 바뀌어요.</p>
-    <button type="button" class="modal-close" data-close>닫기</button>
-  </div>
-</div>
 
 <noscript><p style="text-align:center;font-weight:700;color:#ffe9b8;">카드를 누르면 바로 열려요! (구역 필터는 자바스크립트로 동작해요)</p></noscript>
 
@@ -1095,31 +1024,6 @@ footer .g{color:#ffd97a;}
 
   // 카드 드래그 방지 (전자칠판에서 실수로 끌어가는 것 방지)
   document.addEventListener('dragstart', function(e){ if (e.target && e.target.closest && e.target.closest('.card')) e.preventDefault(); });
-
-  // 🏠 루시의 플레이하우스 — '곧 문이 열려요' 미리보기 모달
-  var houseBtn = document.getElementById('houseBtn');
-  var houseModal = document.getElementById('houseModal');
-  if (houseBtn && houseModal){
-    var lastFocus = null;
-    var openHouse = function(){
-      lastFocus = document.activeElement;
-      houseModal.hidden = false;
-      var c = houseModal.querySelector('.modal-close');
-      if (c) c.focus();
-    };
-    var closeHouse = function(){
-      if (houseModal.hidden) return;
-      houseModal.hidden = true;
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    };
-    houseBtn.addEventListener('click', openHouse);
-    Array.prototype.forEach.call(houseModal.querySelectorAll('[data-close]'), function(el){
-      el.addEventListener('click', closeHouse);
-    });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && !houseModal.hidden) closeHouse();
-    });
-  }
 
   // 🎷 보사노바 밤바람 — 밤의 정원 티파티 저 멀리서 은은하게 들려오는 보사노바 재즈 + 아주 약한 사라락 미풍 (탭하면 켜짐)
   var ambBtn = document.getElementById('ambBtn');
