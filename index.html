@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0e1538">
 <title>🎡 루시 플레이 (LUCY PLAY) — 이상한 나라의 교실 놀이방</title>
-<meta name="description" content="루시 쌤의 교실 웹앱과 게임 14종을 한눈에! 토끼굴을 따라 들어간 여왕님의 궁전 놀이방 — 1구역 포토존 · 2구역 꼬마 요리사 시리즈 · 3구역 교실 대결 게임존 · 4구역 루시의 플레이하우스에서 함께 놀아요.">
+<meta name="description" content="루시 쌤의 교실 웹앱과 게임 14종 + 놀이하우스 2곳을 한눈에! 토끼굴을 따라 들어간 여왕님의 궁전 놀이방 — 1구역 포토존 · 2구역 꼬마 요리사 시리즈 · 3구역 교실 대결 게임존 · 4구역 루시의 플레이하우스·파리 에어비앤비에서 함께 놀아요.">
 <meta property="og:title" content="🎡 루시 플레이 (LUCY PLAY)">
 <meta property="og:description" content="토끼굴을 따라 들어간 이상한 나라의 교실 놀이방 — 카드를 누르면 바로 열려요!">
 <meta property="og:type" content="website">
@@ -596,6 +596,63 @@ img{-webkit-user-drag:none;user-drag:none;}
 .house-theme-btn .ht-txt{opacity:.92;}
 .zones.single .zone[data-zone="playhouse"] .house-btn{width:min(100%,720px);margin:0 auto;flex:0 0 auto;}
 
+/* ---------- 4구역 · 🇫🇷 루시의 파리 에어비앤비 (두 번째 놀이하우스 카드) ---------- */
+.house-stack{display:flex;flex-direction:column;gap:clamp(8px,.7vw,12px);flex:1 1 auto;min-height:0;width:100%;}
+.house-stack > .house-btn{flex:0 0 auto;}
+.paris-btn{flex:1 1 auto;min-height:0;width:100%;}
+.paris-btn .house-art{background:#e8eef6;}
+.paris-btn .house-art img{object-position:50% 50%;}
+.paris-btn .house-page{gap:clamp(6px,.55vw,10px);}
+.paris-btn .house-title{color:#1f4a86;}
+.paris-btn .house-sub{color:#3f72ab;}
+.paris-btn .house-note{color:#6f7f96;}
+.paris-btn .house-cta{color:#10305a;background:linear-gradient(180deg,#f7fbff 0%,#c3e0ff 55%,#8dbcf5 100%);border-color:#eef7ff;box-shadow:0 3px 0 #2b5283, 0 6px 16px rgba(0,0,0,.22), 0 0 22px rgba(150,200,255,.55);}
+.paris-btn:hover .house-cta{background:linear-gradient(180deg,#ffffff 0%,#d7ebff 55%,#a4cbf8 100%);}
+.paris-btn .house-ribbon{background:linear-gradient(180deg,#ffe9f2,#f7b3cf);border-color:#a8527a;color:#4a1430;box-shadow:0 2px 0 #7c3355, 0 0 14px rgba(255,170,206,.55);}
+/* 파리 집 테마(낮/노을/밤): 밤이 되면 발코니 창문 불빛과 파란 문 옆 벽등이 켜져요 */
+.paris-btn .paris-lamp{
+  position:absolute;left:39.5%;top:69%;width:13%;aspect-ratio:1;z-index:2;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;
+  opacity:var(--win-op,0);transition:opacity .7s ease;mix-blend-mode:screen;
+  background:radial-gradient(circle, rgba(255,250,225,.98) 0%, rgba(255,226,140,.72) 18%, rgba(255,190,80,.36) 44%, rgba(255,170,45,0) 72%);
+  animation:lanternPulse 4s ease-in-out infinite;
+}
+.paris-btn .paris-wash{
+  position:absolute;left:33%;top:76%;width:54%;height:46%;z-index:2;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;
+  opacity:var(--wl-wash,.16);transition:opacity .7s ease;filter:blur(2px);
+  background:radial-gradient(ellipse at 50% 46%, rgba(255,244,192,.9) 0%, rgba(255,221,128,.6) 22%, rgba(255,184,72,.32) 46%, rgba(255,160,46,.12) 68%, rgba(255,150,40,0) 100%);
+}
+.paris-btn .house-art[data-theme="sunset"] img{filter:brightness(.97) saturate(1.06) sepia(.08);}
+.paris-btn .house-art[data-theme="night"] img{filter:brightness(.6) saturate(.9);}
+@media (min-width:1181px){
+  /* 4구역 데스크톱: 플레이하우스(위) + 파리 에어비앤비(아래, 수채화 엽서 카드) */
+  .paris-btn{flex:1 1 auto;flex-direction:row;align-items:stretch;}
+  .paris-btn .house-art{flex:0 0 auto;width:auto;height:auto;align-self:stretch;aspect-ratio:1/1;border-right:2px solid rgba(255,225,150,.7);}
+  .paris-btn .house-page{flex:1 1 auto;min-width:0;padding:clamp(8px,.72vw,14px) clamp(8px,.72vw,14px) clamp(9px,.8vw,15px);gap:clamp(4px,.4vw,8px);}
+  .paris-btn .house-title{font-size:clamp(15px,1.05vw,20px);}
+  .paris-btn .house-sub{font-size:clamp(10.5px,.72vw,13px);}
+  .paris-btn .house-chips{gap:clamp(4px,.32vw,6px);}
+  .paris-btn .room-chip{font-size:clamp(10.5px,.72vw,13px);padding:clamp(4px,.34vw,6px) 5px clamp(3px,.3vw,5px);gap:3px;}
+  .paris-btn .house-cta{font-size:clamp(12.5px,.88vw,16px);padding:clamp(7px,.58vw,10px) clamp(10px,.85vw,16px) clamp(6px,.5vw,9px);gap:4px;}
+  .paris-btn .house-note{font-size:clamp(9.5px,.66vw,11px);}
+  .paris-btn .house-ribbon{right:7px;top:7px;font-size:clamp(9px,.62vw,11.5px);padding:5px 8px 4px;}
+  /* '함께 놀기' 한 구역만 보기: 두 집 카드를 나란히 크게 */
+  .zones.single .house-stack{flex-direction:row;justify-content:center;align-items:stretch;gap:clamp(12px,1.1vw,20px);}
+  .zones.single .house-stack > .house-btn{width:min(100%,720px);margin:0;flex:0 0 auto;}
+  .zones.single .paris-btn{flex-direction:column;width:min(100%,720px);}
+  .zones.single .paris-btn .house-art{width:100%;height:auto;align-self:auto;aspect-ratio:1/1;border-right:none;}
+  .zones.single .paris-btn .house-page{flex:1 1 auto;padding:clamp(14px,1.3vw,24px) clamp(10px,.95vw,18px) clamp(16px,1.4vw,26px);gap:clamp(8px,.9vw,14px);}
+  .zones.single .paris-btn .house-title{font-size:clamp(17px,1.35vw,25px);}
+  .zones.single .paris-btn .house-sub{font-size:clamp(11.5px,.86vw,15px);}
+  .zones.single .paris-btn .room-chip{font-size:clamp(11.5px,.84vw,15px);padding:clamp(5px,.5vw,9px) clamp(8px,.7vw,12px) clamp(4px,.44vw,8px);gap:5px;}
+  .zones.single .paris-btn .house-cta{font-size:clamp(14px,1.1vw,20px);padding:clamp(10px,.85vw,14px) clamp(18px,1.6vw,28px) clamp(9px,.8vw,13px);}
+  .zones.single .paris-btn .house-note{font-size:clamp(10.5px,.78vw,13px);}
+  .zones.single .paris-btn .house-ribbon{font-size:clamp(10px,.72vw,13px);padding:6px 11px 5px;}
+}
+/* 작은 데스크톱(1181~1500px)에서는 파리 카드가 짧아 설명 한 줄을 숨겨요 */
+@media (min-width:1181px) and (max-width:1500px){
+  .paris-btn .house-note{display:none;}
+}
+
 footer{
   position:relative;z-index:1;max-width:1880px;margin:clamp(7px,.7vw,11px) auto 0;
   text-align:center;font:700 clamp(10px,.7vw,12.5px)/1.4 var(--pre);color:#cbb98f;
@@ -850,7 +907,7 @@ footer .g{color:#ffd97a;}
   <div class="hero-titles">
     <span class="kicker">🗝️ 이상한 나라의 교실 놀이방 👑</span>
     <h1 class="logo" aria-label="루시 플레이 LUCY PLAY"><span class="glyph" aria-hidden="true">♛</span><span aria-hidden="true">LUCY&nbsp;PLAY</span><span class="glyph" aria-hidden="true">♛</span></h1>
-    <p class="tagline"><span class="kr">루시 플레이</span><span class="sep">✦</span><span>카드를 누르면 <b>바로 열려요!</b></span><span class="sep">✦</span><span>앱 <b>14개</b> + 🏠 놀이하우스</span></p>
+    <p class="tagline"><span class="kr">루시 플레이</span><span class="sep">✦</span><span>카드를 누르면 <b>바로 열려요!</b></span><span class="sep">✦</span><span>앱 <b>14개</b> + 🏡 놀이하우스 <b>2곳</b></span></p>
   </div>
   <span class="hero-corner tl" aria-hidden="true">♠</span>
   <span class="hero-corner tr red" aria-hidden="true">♥</span>
@@ -884,11 +941,11 @@ footer .g{color:#ffd97a;}
 </header>
 
 <nav class="chips" role="tablist" aria-label="구역 고르기">
-  <button type="button" class="chip" role="tab" data-filter="all" aria-selected="true">🌈 전체 보기 <span class="n">15</span></button>
+  <button type="button" class="chip" role="tab" data-filter="all" aria-selected="true">🌈 전체 보기 <span class="n">16</span></button>
   <button type="button" class="chip" role="tab" data-filter="photo" aria-selected="false">📸 포토존 <span class="n">4</span></button>
   <button type="button" class="chip" role="tab" data-filter="cook" aria-selected="false">👩‍🍳 꼬마 요리사 <span class="n">4</span></button>
   <button type="button" class="chip" role="tab" data-filter="game" aria-selected="false">🎮 교실 대결 <span class="n">6</span></button>
-  <button type="button" class="chip" role="tab" data-filter="playhouse" aria-selected="false">🏠 함께 놀기 <span class="n">1</span></button>
+  <button type="button" class="chip" role="tab" data-filter="playhouse" aria-selected="false">🏠 함께 놀기 <span class="n">2</span></button>
 </nav>
 
 <main class="zones">
@@ -1064,6 +1121,7 @@ footer .g{color:#ffd97a;}
       <span class="count open">OPEN</span>
       <span class="suitrow" aria-hidden="true"><i>♣</i><i>♠</i><i>♥</i><i>♦</i></span>
     </div>
+    <div class="house-stack">
     <a class="house-btn" id="houseBtn" href="https://lucyssam2000.github.io/lucy-playhouse/" target="_blank" rel="noopener" aria-label="루시의 플레이하우스 열기 — 새 탭에서 지금 바로 놀러 가요!">
       <span class="house-art">
         <img src="assets/house-nj.webp" alt="초록 지붕 3층 하얀 수채화 집 — 큰 봄 가로수 아래 노란 올드 비틀 자동차가 주차된 뉴저지의 봄날 풍경" width="1344" height="756" decoding="async">
@@ -1201,12 +1259,53 @@ footer .g{color:#ffd97a;}
           <span class="room-chip"><i>🍽️</i>다이닝룸</span>
           <span class="room-chip"><i>📻</i>음악감상실</span>
           <span class="room-chip"><i>🌙</i>별빛 다락방</span>
-          <span class="room-chip"><i>🚗</i>앞마당 비틀</span>
+          <span class="room-chip"><i>🌳</i>뒷뜰 놀이터</span>
         </span>
         <span class="house-cta" aria-hidden="true">🏠 문 열고 놀러 가기!</span>
-        <span class="house-note" aria-hidden="true">🚗 초록 지붕 3층 하얀 집 · 8개의 방에서 함께 신나게 놀아요</span>
+        <span class="house-note" aria-hidden="true">🏡 초록 지붕 3층 하얀 집 · 8개의 방에서 함께 신나게 놀아요</span>
       </span>
     </a>
+    <a class="house-btn paris-btn" id="parisBtn" href="https://lucyssam2000.github.io/lucy-paris/" target="_blank" rel="noopener" aria-label="루시의 파리 에어비앤비 열기 — 새 탭에서 지금 바로 파리 집에 놀러 가요!">
+      <span class="house-art paris-art">
+        <img src="assets/thumbs/paris.webp" alt="크림빛 오스만 아파트와 검정 주철 발코니, 꽃 화분, 안뜰의 파란 문이 있는 수채화 파리 집" width="840" height="840" decoding="async">
+        <span class="house-weather" aria-hidden="true"></span>
+        <span class="house-life" aria-hidden="true">
+          <span class="win-glow" style="--x:8.5%;--y:8.5%;--w:6.2%;--h:9.5%;--d:-0.3s"></span>
+          <span class="win-glow" style="--x:31%;--y:12%;--w:6.6%;--h:8.6%;--d:-1.1s"></span>
+          <span class="win-glow" style="--x:67.5%;--y:8%;--w:5.6%;--h:9%;--d:-1.9s"></span>
+          <span class="win-glow" style="--x:79%;--y:12.5%;--w:4.6%;--h:8.6%;--d:-2.6s"></span>
+          <span class="win-glow" style="--x:33%;--y:24%;--w:6.2%;--h:8.6%;--d:-3.3s"></span>
+          <span class="win-glow" style="--x:67%;--y:21.5%;--w:4.8%;--h:8.8%;--d:-4s"></span>
+          <span class="win-glow" style="--x:50%;--y:37.5%;--w:5.6%;--h:7.4%;--d:-4.7s"></span>
+          <span class="win-glow" style="--x:67%;--y:38%;--w:4.2%;--h:6.8%;--d:-5.4s"></span>
+          <span class="house-star" style="--x:72%;--y:3.5%;--s:0.9%;--t:2.6s;--d:-0.2s"></span>
+          <span class="house-star" style="--x:82%;--y:8%;--s:0.7%;--t:3.1s;--d:-0.8s"></span>
+          <span class="house-star" style="--x:91%;--y:15%;--s:0.8%;--t:3.5s;--d:-1.4s"></span>
+          <span class="house-star" style="--x:62%;--y:3%;--s:0.65%;--t:2.9s;--d:-2.0s"></span>
+          <span class="house-star" style="--x:45%;--y:2.5%;--s:0.75%;--t:3.3s;--d:-2.6s"></span>
+          <span class="house-star" style="--x:20%;--y:2.5%;--s:0.6%;--t:3.8s;--d:-3.2s"></span>
+          <span class="house-star" style="--x:94%;--y:30%;--s:0.6%;--t:2.7s;--d:-3.8s"></span>
+          <span class="house-star" style="--x:52%;--y:5%;--s:0.55%;--t:4.1s;--d:-4.4s"></span>
+        </span>
+        <span class="house-glow" aria-hidden="true"><span class="paris-lamp"></span></span>
+        <span class="paris-wash" aria-hidden="true"></span>
+        <span class="house-ribbon" aria-hidden="true">OPEN NOW</span>
+      </span>
+      <span class="house-page">
+        <span class="house-title" aria-hidden="true">🇫🇷 루시의 파리 에어비앤비</span>
+        <span class="house-sub" aria-hidden="true">💙 마레 지구 파란 문 너머 파리 집 놀이방!</span>
+        <span class="house-chips" aria-hidden="true">
+          <span class="room-chip"><i>🥖</i>블랑제리</span>
+          <span class="room-chip"><i>📸</i>스냅사진관</span>
+          <span class="room-chip"><i>🎨</i>미술방</span>
+          <span class="room-chip"><i>👗</i>아틀리에</span>
+          <span class="room-chip"><i>🎁</i>기념품샵</span>
+        </span>
+        <span class="house-cta" aria-hidden="true">🇫🇷 파리 집에 놀러 가기!</span>
+        <span class="house-note" aria-hidden="true">🥐 크림빛 오스만 아파트 · 5개의 방에서 함께 놀아요</span>
+      </span>
+    </a>
+    </div>
   </section>
 
 </main>
@@ -1216,7 +1315,7 @@ footer .g{color:#ffd97a;}
   <svg class="fairy-narrow" viewBox="0 0 372 56" preserveAspectRatio="xMidYMin meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path class="fairy-wire" d="M 0 5 Q 62.0 57 124 5 Q 186.0 57 248 5 Q 310.0 57 372 5"/><g class="fbulb cream" style="animation-delay:-0.00s"><circle cx="15.0" cy="22.6" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="15.0" cy="22.6" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="15.0" cy="22.6" r="3.0" class="core"/><rect x="13.5" y="17.0" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb amber" style="animation-delay:-0.12s"><circle cx="46.0" cy="35.8" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="46.0" cy="35.8" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="46.0" cy="35.8" r="3.0" class="core"/><rect x="44.5" y="30.2" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb cream" style="animation-delay:-0.23s"><circle cx="77.0" cy="36.0" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="77.0" cy="36.0" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="77.0" cy="36.0" r="3.0" class="core"/><rect x="75.5" y="30.4" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb amber" style="animation-delay:-0.35s"><circle cx="108.0" cy="23.2" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="108.0" cy="23.2" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="108.0" cy="23.2" r="3.0" class="core"/><rect x="106.5" y="17.6" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb cream" style="animation-delay:-0.46s"><circle cx="139.0" cy="22.6" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="139.0" cy="22.6" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="139.0" cy="22.6" r="3.0" class="core"/><rect x="137.5" y="17.0" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb amber" style="animation-delay:-0.58s"><circle cx="170.0" cy="35.8" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="170.0" cy="35.8" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="170.0" cy="35.8" r="3.0" class="core"/><rect x="168.5" y="30.2" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb cream" style="animation-delay:-0.69s"><circle cx="201.0" cy="36.0" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="201.0" cy="36.0" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="201.0" cy="36.0" r="3.0" class="core"/><rect x="199.5" y="30.4" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb amber" style="animation-delay:-0.81s"><circle cx="232.0" cy="23.2" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="232.0" cy="23.2" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="232.0" cy="23.2" r="3.0" class="core"/><rect x="230.5" y="17.6" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb cream" style="animation-delay:-0.92s"><circle cx="263.0" cy="22.6" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="263.0" cy="22.6" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="263.0" cy="22.6" r="3.0" class="core"/><rect x="261.5" y="17.0" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb amber" style="animation-delay:-1.04s"><circle cx="294.0" cy="35.8" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="294.0" cy="35.8" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="294.0" cy="35.8" r="3.0" class="core"/><rect x="292.5" y="30.2" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb cream" style="animation-delay:-1.15s"><circle cx="325.0" cy="36.0" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="325.0" cy="36.0" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="325.0" cy="36.0" r="3.0" class="core"/><rect x="323.5" y="30.4" width="3" height="2.6" rx="1" class="fairy-cap"/></g><g class="fbulb amber" style="animation-delay:-1.27s"><circle cx="356.0" cy="23.2" r="8.0" fill="#ffcf66" opacity=".14"/><circle cx="356.0" cy="23.2" r="5.0" fill="#ffd980" opacity=".30"/><circle cx="356.0" cy="23.2" r="3.0" class="core"/><rect x="354.5" y="17.6" width="3" height="2.6" rx="1" class="fairy-cap"/></g></svg>
 </div>
 
-<footer><span class="g">✦</span> 루시 플레이 (LUCY PLAY) · 이상한 나라의 교실 놀이방 · 카드 14장 + 🏠 루시의 플레이하우스 <span class="g">✦</span></footer>
+<footer><span class="g">✦</span> 루시 플레이 (LUCY PLAY) · 이상한 나라의 교실 놀이방 · 카드 14장 + 🏡 루시의 플레이하우스 · 🇫🇷 루시의 파리 에어비앤비 <span class="g">✦</span></footer>
 
 <noscript><p style="text-align:center;font-weight:700;color:#ffe9b8;">카드를 누르면 바로 열려요! (구역 필터는 자바스크립트로 동작해요)</p></noscript>
 
@@ -1609,6 +1708,8 @@ footer .g{color:#ffd97a;}
   // 🏡 플레이하우스 낮/노을/밤 자동 테마 — 폰 시간(07~16 낮 · 17~18 노을 · 19~06 밤) + ☀️/🌙 버튼으로 자동→낮→노을→밤 순환
   var houseBtn = document.getElementById('houseBtn');
   var houseArt = houseBtn ? houseBtn.querySelector('.house-art') : null;
+  var parisBtn = document.getElementById('parisBtn');
+  var parisArt = parisBtn ? parisBtn.querySelector('.house-art') : null;
   var houseThemeBtn = document.getElementById('houseThemeBtn');
   var houseThemeIco = document.getElementById('houseThemeIco');
   var houseThemeTxt = document.getElementById('houseThemeTxt');
@@ -1633,6 +1734,10 @@ footer .g{color:#ffd97a;}
     var eff = houseThemeMode === 'auto' ? houseAutoTheme() : houseThemeMode;
     houseArt.setAttribute('data-theme', eff);
     houseArt.setAttribute('data-theme-mode', houseThemeMode);
+    if (parisArt){
+      parisArt.setAttribute('data-theme', eff);
+      parisArt.setAttribute('data-theme-mode', houseThemeMode);
+    }
     var info = HOUSE_THEMES[eff];
     var modeTxt = houseThemeMode === 'auto' ? '자동 (' + info.label + ')' : info.label;
     var nextMode = HOUSE_CYCLE[(HOUSE_CYCLE.indexOf(houseThemeMode) + 1) % HOUSE_CYCLE.length];
@@ -1661,7 +1766,7 @@ footer .g{color:#ffd97a;}
     setInterval(function(){ if (houseThemeMode === 'auto') houseRenderTheme(); }, 30000);
   }
   window.__lucyHouseTheme = function(){
-    return houseArt ? { mode: houseThemeMode, theme: houseArt.getAttribute('data-theme'), ico: houseThemeIco ? houseThemeIco.textContent : null, txt: houseThemeTxt ? houseThemeTxt.textContent : null } : null;
+    return houseArt ? { mode: houseThemeMode, theme: houseArt.getAttribute('data-theme'), parisTheme: parisArt ? parisArt.getAttribute('data-theme') : null, ico: houseThemeIco ? houseThemeIco.textContent : null, txt: houseThemeTxt ? houseThemeTxt.textContent : null } : null;
   };
 
   // ?zone=photo|cook|game|playhouse 딥링크 지원
