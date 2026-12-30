@@ -504,10 +504,10 @@ img{-webkit-user-drag:none;user-drag:none;}
 
 /* ---------- 🏡 플레이하우스 카드: 낮/노을/밤 자동 테마 · 포치 꼬마전구 가랜드 · 나뭇잎 ---------- */
 #zh-playhouse{white-space:normal;word-break:keep-all;line-height:1.12;}
-.house-art{--lamp-op:.62;--win-op:0;--star-op:0;background:#eaf5ff;}
-.house-art[data-theme="day"]{--lamp-op:.62;--win-op:0;--star-op:0;}
-.house-art[data-theme="sunset"]{--lamp-op:.86;--win-op:.44;--star-op:.18;}
-.house-art[data-theme="night"]{--lamp-op:1;--win-op:.96;--star-op:1;background:#0c1234;}
+.house-art{--lamp-op:.62;--win-op:0;--star-op:0;--wl-op:.56;--wl-halo:.32;--wl-wash:.16;background:#eaf5ff;}
+.house-art[data-theme="day"]{--lamp-op:.62;--win-op:0;--star-op:0;--wl-op:.56;--wl-halo:.32;--wl-wash:.16;}
+.house-art[data-theme="sunset"]{--lamp-op:.86;--win-op:.44;--star-op:.18;--wl-op:.84;--wl-halo:.64;--wl-wash:.46;}
+.house-art[data-theme="night"]{--lamp-op:1;--win-op:.96;--star-op:1;--wl-op:1;--wl-halo:1;--wl-wash:.9;background:#0c1234;}
 .house-art img{transition:transform .55s ease;}
 .house-art[data-theme="day"] img{filter:none;}
 .house-art[data-theme="sunset"] img{filter:brightness(.96) saturate(1.06) sepia(.08);}
@@ -574,6 +574,22 @@ img{-webkit-user-drag:none;user-drag:none;}
 .house-art[data-theme="night"] .porch-lantern{animation-duration:3.2s;}
 .house-art[data-theme="night"] .pg-bulb{filter:drop-shadow(0 0 1.1px rgba(255,214,120,.9));}
 .house-art[data-theme="night"] .win-glow{animation-duration:5s;}
+/* 🏮 포치 현관문 양옆 큰 빈티지 현관등 2개 — 호박색 유리등 + 넓은 빛 웅덩이(문·계단까지) */
+.porch-lamps{position:absolute;inset:0;z-index:2;pointer-events:none;}
+.porch-wash{position:absolute;left:42%;top:67%;width:56%;height:40%;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;opacity:var(--wl-wash,.18);transition:opacity .7s ease;
+  background:radial-gradient(ellipse at 50% 46%, rgba(255,244,192,.9) 0%, rgba(255,221,128,.62) 22%, rgba(255,184,72,.34) 46%, rgba(255,160,46,.13) 68%, rgba(255,152,42,.03) 86%, rgba(255,150,40,0) 100%);
+  filter:blur(2px);}
+.plamp{position:absolute;width:5.3%;aspect-ratio:64 / 92;transform:translate(-50%,-50%);}
+.plamp-l{left:35.85%;top:62.17%;}
+.plamp-r{left:49.07%;top:62.17%;}
+.plamp-halo{position:absolute;left:50%;top:44%;width:430%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;opacity:var(--wl-halo,.34);transition:opacity .7s ease;
+  background:radial-gradient(circle, rgba(255,248,214,.98) 0%, rgba(255,226,132,.82) 13%, rgba(255,186,72,.52) 32%, rgba(255,156,44,.22) 55%, rgba(255,146,36,0) 74%);
+  animation:plampPulse 4.6s ease-in-out var(--hd,0s) infinite;}
+@keyframes plampPulse{0%,100%{opacity:calc(var(--wl-halo,.34) * .84);transform:translate(-50%,-50%) scale(.96);}50%{opacity:var(--wl-halo,.34);transform:translate(-50%,-50%) scale(1.06);}}
+.plamp-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;opacity:var(--wl-op,.55);transition:opacity .7s ease;
+  filter:drop-shadow(0 0 2px rgba(255,196,90,.55));}
+.house-art[data-theme="night"] .plamp-svg{filter:drop-shadow(0 0 3px rgba(255,218,120,.95)) drop-shadow(0 0 9px rgba(255,172,60,.6));}
+.house-art[data-theme="night"] .plamp-halo{animation-duration:3.8s;}
 /* ☀️/🌇/🌙 낮·노을·밤 테마 전환 버튼 (카드 왼쪽 위 모서리) */
 .house-theme-btn{
   position:absolute;left:8px;top:8px;z-index:5;display:inline-flex;align-items:center;gap:4px;
@@ -1180,6 +1196,18 @@ footer .g{color:#ffd97a;}
     <g class="pg-bulb" style="--d:-1.76s;--t:3.9s"><circle cx="41.65" cy="70.64" r="1.7" fill="url(#pgGlow)"/><circle cx="41.65" cy="70.64" r="0.52" fill="#fff8dc"/></g>
           </svg>
         </span>
+        <span class="porch-lamps" aria-hidden="true">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="plGlass" cx="50%" cy="42%" r="64%"><stop offset="0%" stop-color="#fffdf0"/><stop offset="20%" stop-color="#fff3b8"/><stop offset="46%" stop-color="#ffd45c"/><stop offset="76%" stop-color="#ffa62a"/><stop offset="100%" stop-color="#c86412"/></radialGradient>
+              <linearGradient id="plMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6b4520"/><stop offset="45%" stop-color="#2f1d0c"/><stop offset="100%" stop-color="#4d3014"/></linearGradient>
+              <linearGradient id="plShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".72"/><stop offset="55%" stop-color="#ffffff" stop-opacity=".12"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+            </defs>
+          </svg>
+          <span class="porch-wash"></span>
+          <span class="plamp plamp-l" data-lamp="left"><span class="plamp-halo" style="--hd:-0.0s"></span><svg class="plamp-svg" viewBox="0 0 64 92" xmlns="http://www.w3.org/2000/svg"><path d="M32 12 L32 8" stroke="#3a2410" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.2" fill="#5a3a1c"/><path d="M32 10 L57 27 L52 31 L12 31 L7 27 Z" fill="url(#plMetal)"/><path d="M32 12 L53 26" stroke="#ffcf82" stroke-width="1.2" stroke-linecap="round" opacity=".55"/><rect x="10" y="30" width="44" height="4" rx="1.6" fill="#3a2410"/><path d="M15 34 L49 34 L44 68 Q32 75 20 68 Z" fill="url(#plGlass)"/><ellipse cx="32" cy="49" rx="15" ry="19" fill="#ffe9a0" opacity=".35"/><ellipse cx="32" cy="49" rx="7.5" ry="12" fill="#fffdf2"/><path d="M18.5 37 L22 37 L24 65 L21 64 Z" fill="url(#plShine)"/><path d="M15 34 L49 34 L44 68 Q32 75 20 68 Z" fill="none" stroke="#33200e" stroke-width="2.4" stroke-linejoin="round"/><path d="M24.5 34 L26.5 70.5 M39.5 34 L37.5 70.5" stroke="#33200e" stroke-width="1.8" stroke-linecap="round"/><path d="M21 62 L43 62" stroke="#33200e" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><path d="M19 70 L45 70 L41 80 L23 80 Z" fill="url(#plMetal)"/><circle cx="32" cy="84" r="3" fill="#3a2410"/></svg></span>
+          <span class="plamp plamp-r" data-lamp="right"><span class="plamp-halo" style="--hd:-2.1s"></span><svg class="plamp-svg" viewBox="0 0 64 92" xmlns="http://www.w3.org/2000/svg"><path d="M32 12 L32 8" stroke="#3a2410" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.2" fill="#5a3a1c"/><path d="M32 10 L57 27 L52 31 L12 31 L7 27 Z" fill="url(#plMetal)"/><path d="M32 12 L53 26" stroke="#ffcf82" stroke-width="1.2" stroke-linecap="round" opacity=".55"/><rect x="10" y="30" width="44" height="4" rx="1.6" fill="#3a2410"/><path d="M15 34 L49 34 L44 68 Q32 75 20 68 Z" fill="url(#plGlass)"/><ellipse cx="32" cy="49" rx="15" ry="19" fill="#ffe9a0" opacity=".35"/><ellipse cx="32" cy="49" rx="7.5" ry="12" fill="#fffdf2"/><path d="M18.5 37 L22 37 L24 65 L21 64 Z" fill="url(#plShine)"/><path d="M15 34 L49 34 L44 68 Q32 75 20 68 Z" fill="none" stroke="#33200e" stroke-width="2.4" stroke-linejoin="round"/><path d="M24.5 34 L26.5 70.5 M39.5 34 L37.5 70.5" stroke="#33200e" stroke-width="1.8" stroke-linecap="round"/><path d="M21 62 L43 62" stroke="#33200e" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><path d="M19 70 L45 70 L41 80 L23 80 Z" fill="url(#plMetal)"/><circle cx="32" cy="84" r="3" fill="#3a2410"/></svg></span>
+        </span>
         <span class="house-theme-btn" id="houseThemeBtn" role="button" tabindex="0" aria-label="배경 테마: 자동 (밤) — 누르면 낮" title="배경 테마: 자동 (밤) · 누르면 자동 → 낮 → 노을 → 밤">
           <span class="ht-ico" id="houseThemeIco" aria-hidden="true">🌙</span><span class="ht-txt" id="houseThemeTxt" aria-hidden="true">자동</span>
         </span>
@@ -1193,12 +1221,13 @@ footer .g{color:#ffd97a;}
           <span class="room-chip"><i>🫧</i>슬라임방</span>
           <span class="room-chip"><i>⌨️</i>키캡 클리커방</span>
           <span class="room-chip"><i>🎨</i>미술방</span>
-          <span class="room-chip"><i>🫖</i>티파티·오르골방</span>
-          <span class="room-chip"><i>🌙</i>다락방</span>
+          <span class="room-chip"><i>🍽️</i>다이닝룸</span>
+          <span class="room-chip"><i>📻</i>음악감상실</span>
+          <span class="room-chip"><i>🌙</i>별빛 다락방</span>
           <span class="room-chip"><i>🚗</i>앞마당 비틀</span>
         </span>
         <span class="house-cta" aria-hidden="true">🏠 문 열고 놀러 가기!</span>
-        <span class="house-note" aria-hidden="true">🚗 초록 지붕 3층 하얀 집 · 7개의 방에서 함께 신나게 놀아요</span>
+        <span class="house-note" aria-hidden="true">🚗 초록 지붕 3층 하얀 집 · 8개의 방에서 함께 신나게 놀아요</span>
       </span>
     </a>
   </section>
