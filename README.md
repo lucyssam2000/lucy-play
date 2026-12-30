@@ -41,12 +41,17 @@
 - 키보드 ← → 로 카드 이동, 칩에서는 ← → / Home / End
 - 카드 터치감: 드래그·길게 누르기·글자 선택 방지 (`user-select:none`, `-webkit-tap-highlight-color:transparent`)
 - 내장 폰트: `Jua`(제목·배지) + `Pretendard`(본문) — `assets/fonts/`의 로컬 파일
+- 스마트폰 홈 화면에 추가하면 설치된 앱처럼 열림 (`display: standalone`, 인스타 프로필 사진을 아이콘으로 사용)
 
 ## 구성
 
 ```
 index.html                  포털 본체 (HTML + CSS + JS 한 파일)
+manifest.webmanifest        홈 화면 앱(PWA) 매니페스트 — 이름·아이콘·테마색(#0e1538)
 assets/
+  icon-192.png / icon-512.png              홈 화면 아이콘 (purpose any, 원형 일러스트 + 남색 #0c1230 바탕)
+  icon-maskable-192.png / -512.png         안드로이드 적응형 아이콘 (purpose maskable, 안전 영역 80% 안에 원)
+  apple-touch-icon.png                     iOS 홈 화면 아이콘 (180×180)
   alice-banner.webp         상단 티파티 배너 일러스트 (1728×576)
   alice-banner-s.webp       모바일용 배너 (864×288)
   lucy-head.webp            앨리스 루시 얼굴 배지 (510×510)
