@@ -32,7 +32,9 @@
 | 🍠 겨울밤 군고구마 트럭 | https://lucyssam2000.github.io/lucy-goguma/ |
 | 🐟 붕어빵 장사 | https://muse.ai/s/bungeobbang-jangsa-lxb6xcxcbw3mtxb/X2ymoFp1pJIWDB99gOPEsGdiR_-ULEKw4GzhZBb_MpI |
 | 🎨 피카소 vs 샤갈 미술학원 | https://muse.ai/s/pikaso-vs-syagal-geurim-daegyeol-mxk6xcxmgxnxfmxxxo/TNrK3cUoSCwT3qBIvG8SQHvXyKlwBygm4io-Su1iMvU |
-| 🪜 무한의 스텝 | https://muse.ai/s/muhanyi-gyedan-daegyeol-lr6xasxoxhxzxskxx/Or1LaBwW-y1sF1eJOe6irbBcXwrXDPHJi_rzHnA5bS0 |
+| 🌱 무한 쑥쑥 계단 | https://lucyssam2000.github.io/lucy-ssukssuk/ |
+
+> 🌱 **무한 쑥쑥 계단** — 4월 봄 뉴욕 첼시 빨간 벽돌 계단을 걸어 오르며 브로콜리·시금치 파워로 건강 수명을 늘리는 2팀 대결 게임!
 
 ## 기능
 
